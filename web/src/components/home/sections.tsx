@@ -59,10 +59,10 @@ export function SectionHeading({
 
 /* ───────────────────────── Industries marquee ───────────────────────── */
 export function IndustryMarquee() {
-  const items = ["Restaurants", "Agencies", "Real estate", "Photographers", "Barbershops", "Gyms", "Law firms", "Courses", "Launches", "Streetwear", "Beauty"];
+  const items = ["Restaurantes", "Inmobiliarias", "Agencias", "Fotógrafos", "Barberías", "Gimnasios", "Estudios jurídicos", "Cursos online", "Lanzamientos", "Tiendas de ropa", "Cosmética"];
   const row = [...items, ...items];
   return (
-    <div className="mt-20 overflow-hidden border-y border-line py-7 md:mt-28" aria-label="Industries we design for">
+    <div className="mt-20 overflow-hidden border-y border-line py-7 md:mt-28" aria-label="Rubros para los que diseñamos">
       <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap">
         {row.map((it, i) => (
           <span key={i} className="flex items-center gap-10 text-[clamp(1.75rem,1.2rem+1.6vw,2.75rem)] font-medium tracking-[-0.04em]">
@@ -81,27 +81,27 @@ export function IndustryMarquee() {
 export function BrandIntro() {
   const available = products.filter((p) => p.status === "available").length;
   const principles = [
-    { n: "01", t: "Built by industry", x: "Every template starts from how a specific business actually works — menus, bookings, listings — not from a generic layout." },
-    { n: "02", t: "Functional, not decorative", x: "CMS collections, filters and integration patterns are part of the product. The demo is the website, working." },
-    { n: "03", t: "Made to hand off", x: "Variables for rebranding, guides, and a handoff kit so your client can edit without calling you." },
+    { n: "01", t: "Pensadas por rubro", x: "Cada plantilla parte de cómo funciona un negocio de verdad —la carta, los turnos, las propiedades—, no de un diseño genérico." },
+    { n: "02", t: "Funcionales, no decorativas", x: "El CMS, los filtros y las integraciones son parte del producto. La demo es la web, funcionando." },
+    { n: "03", t: "Hechas para entregar", x: "Variables para cambiar la marca, guías y un kit para que tu cliente edite sin llamarte." },
   ];
   return (
     <section className="container-x py-24 md:py-36">
       <div className="grid gap-14 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
-          <Eyebrow dot>About {site.name}</Eyebrow>
+          <Eyebrow dot>Sobre {site.name}</Eyebrow>
           <h2 className="mt-5 text-headline font-semibold">
-            A template studio, <span className="serif-accent">not a marketplace.</span>
+            Un estudio de plantillas, <span className="serif-accent">no un marketplace.</span>
           </h2>
           <p className="mt-7 max-w-md text-[17px] leading-relaxed text-muted">
-            We design a small catalog of websites, each one for a specific kind of business, and we maintain them like
-            products — with changelogs, support and updates.
+            Diseñamos un catálogo chico de webs, cada una para un tipo de negocio, y las mantenemos como productos: con
+            historial de cambios, soporte y actualizaciones.
           </p>
           <dl className="mt-12 grid grid-cols-3 gap-6 border-t border-line pt-8">
             {[
-              [String(available), "templates in the catalog"],
-              [String(Object.keys(platforms).length), "platforms"],
-              ["EN + ES", "copy included"],
+              [String(available), "plantillas disponibles"],
+              [String(Object.keys(platforms).length), "plataformas"],
+              ["100%", "en español"],
             ].map(([v, l]) => (
               <div key={l} className="flex flex-col-reverse">
                 <dt className="mt-1 text-[13px] text-muted">{l}</dt>
@@ -132,15 +132,15 @@ export function FeaturedCatalog() {
   return (
     <section className="container-x pb-24 md:pb-36">
       <SectionHeading
-        eyebrow="Featured templates"
+        eyebrow="Plantillas destacadas"
         title={
           <>
-            Start with the <span className="serif-accent">studio’s picks.</span>
+            Empezá por <span className="serif-accent">nuestras favoritas.</span>
           </>
         }
         action={
-          <ButtonLink href="/templates" variant="secondary">
-            View all templates <IconArrowRight size={16} />
+          <ButtonLink href="/plantillas" variant="secondary">
+            Ver todas <IconArrowRight size={16} />
           </ButtonLink>
         }
       />
@@ -161,13 +161,13 @@ export function CategoryGrid() {
     <section className="bg-paper-2 py-24 md:py-36">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Categories"
+          eyebrow="Rubros"
           title={
             <>
-              Find the template built for <span className="serif-accent">your kind of business.</span>
+              Encontrá la plantilla <span className="serif-accent">pensada para tu negocio.</span>
             </>
           }
-          text="Five categories, each with templates designed around how that business sells."
+          text="Cinco rubros, cada uno con plantillas diseñadas según cómo vende ese tipo de negocio."
         />
         <div className="mt-14 grid gap-3 md:grid-cols-6">
           {categories.map((c, i) => {
@@ -176,12 +176,12 @@ export function CategoryGrid() {
             return (
               <Reveal key={c.id} delay={i * 70} className={cn(i < 2 ? "md:col-span-3" : "md:col-span-2")}>
                 <Link
-                  href={`/categories/${c.id}`}
+                  href={`/categorias/${c.id}`}
                   className="group flex h-full flex-col justify-between rounded-[20px] bg-paper p-6 ring-1 ring-line transition-[background-color,box-shadow] duration-500 hover:bg-white hover:shadow-[0_24px_50px_-28px_rgba(14,14,17,0.35)] md:p-8"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="eyebrow text-muted">{String(list.length).padStart(2, "0")} templates</p>
+                      <p className="eyebrow text-muted">{String(list.length).padStart(2, "0")} plantillas</p>
                       <h3 className="mt-3 text-[28px] font-medium tracking-[-0.035em]">{c.name}</h3>
                       <p className="mt-2 max-w-xs text-[14px] leading-relaxed text-muted">{c.description}</p>
                     </div>
@@ -189,13 +189,13 @@ export function CategoryGrid() {
                       <IconArrowUpRight size={16} />
                     </span>
                   </div>
-                  <div className={cn("mt-10 flex -space-x-6", i < 2 ? "h-28 md:h-36" : "h-24")}>
+                  <div className={cn("mt-10 flex -space-x-6", i < 2 && "md:pr-10")}>
                     {thumbs.map((p, k) => {
                       const img = getPreviews(p.slug).desktop;
                       return (
                         <div
                           key={p.slug}
-                          className="relative aspect-[16/10] h-full overflow-hidden rounded-lg bg-mist shadow-md ring-1 ring-ink/10 transition-transform duration-500 group-hover:-translate-y-1"
+                          className="relative aspect-[16/10] min-w-0 flex-1 overflow-hidden rounded-lg bg-mist shadow-md ring-1 ring-ink/10 transition-transform duration-500 group-hover:-translate-y-1"
                           style={{ zIndex: 3 - k, transitionDelay: `${k * 60}ms` }}
                         >
                           {img ? (
@@ -223,13 +223,13 @@ export function PopularList() {
   return (
     <section className="container-x py-24 md:py-36">
       <SectionHeading
-        eyebrow="Most popular"
+        eyebrow="Más elegidas"
         title={
           <>
-            What studios <span className="serif-accent">reach for first.</span>
+            Las que más <span className="serif-accent">se eligen.</span>
           </>
         }
-        text="Preview ranking based on demo data. At launch, it will reflect real purchases."
+        text="Ranking de ejemplo con datos de demostración. Después del lanzamiento va a reflejar las compras reales."
       />
       <ol className="mt-14 border-t border-line">
         {top.map((p, i) => {
@@ -237,7 +237,7 @@ export function PopularList() {
           return (
             <Reveal as="li" key={p.slug} delay={i * 60}>
               <Link
-                href={`/templates/${p.slug}`}
+                href={`/plantillas/${p.slug}`}
                 className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 border-b border-line py-5 transition-colors hover:bg-ink/[0.025] md:grid-cols-[4rem_10rem_1fr_12rem_6rem_2.5rem] md:gap-6 md:px-2"
               >
                 <span className="font-mono text-[13px] text-muted">{String(i + 1).padStart(2, "0")}</span>
@@ -267,20 +267,20 @@ export function PopularList() {
 /* ───────────────────────── Benefits ───────────────────────── */
 export function Benefits() {
   const items = [
-    { icon: IconLayers, t: "Real functionality", x: "Menus, bookings, schedules, listings and filters — built into the template, not promised in the description." },
-    { icon: IconSliders, t: "Rebrand in minutes", x: "Color, type and spacing run on variables. Change the brand once, everything follows." },
-    { icon: IconHandoff, t: "Client handoff kit", x: "A short editing video and guide for your client, so updates don’t come back to you." },
-    { icon: IconLicense, t: "Clear commercial license", x: "Standard for one site, Studio for unlimited client work. Written in plain language." },
-    { icon: IconRefresh, t: "Maintained like products", x: "Public changelogs and free updates. Templates evolve with the platforms they run on." },
-    { icon: IconGlobe, t: "English + Spanish", x: "Native copy in both languages, ready for clients in more markets." },
+    { icon: IconLayers, t: "Funcionalidades reales", x: "Carta, turnos, horarios, propiedades y filtros: incluidos en la plantilla, no prometidos en la descripción." },
+    { icon: IconSliders, t: "Tu marca en minutos", x: "Colores, tipografías y espaciados funcionan con variables. Cambiás la marca una vez y se actualiza todo." },
+    { icon: IconHandoff, t: "Kit para tu cliente", x: "Un video corto y una guía para que tu cliente edite solo, sin depender de vos." },
+    { icon: IconLicense, t: "Licencia comercial clara", x: "Estándar para un sitio, Estudio para clientes ilimitados. Escrita en criollo, sin letra chica." },
+    { icon: IconRefresh, t: "Actualizaciones de por vida", x: "Historial de cambios público y actualizaciones gratis. Las plantillas evolucionan con las plataformas." },
+    { icon: IconGlobe, t: "En español de verdad", x: "Textos escritos de cero en español rioplatense, con versión en inglés si la necesitás." },
   ];
   return (
     <section className="container-x pb-24 md:pb-36">
       <SectionHeading
-        eyebrow="Why Plinto"
+        eyebrow="Por qué Plinto"
         title={
           <>
-            Everything a client site needs, <span className="serif-accent">already decided.</span>
+            Todo lo que una web necesita, <span className="serif-accent">ya resuelto.</span>
           </>
         }
       />
@@ -302,38 +302,38 @@ export function Benefits() {
 /* ───────────────────────── How it works ───────────────────────── */
 export function HowItWorks() {
   const steps = [
-    { t: "Choose", x: "Open the live demo, click through it on your phone, check the pages and the license that fits your project." },
-    { t: "Check out", x: `Pay securely with card or wallet. ${site.merchantOfRecord}, our merchant of record, calculates sales tax or VAT and issues your receipt.` },
-    { t: "Get instant access", x: "Your remix link (Framer) or theme file (Shopify) is delivered automatically by email and on the order page." },
-    { t: "Launch", x: "Follow the guide and videos, rebrand with variables, publish — and send your client the handoff kit." },
+    { t: "Elegí", x: "Abrí la demo en vivo, recorrela desde el celular y revisá las páginas y la licencia que te sirve." },
+    { t: "Pagá en pesos", x: `Con ${site.paymentProvider}: tarjeta de crédito o débito, cuotas según tu tarjeta o dinero en cuenta.` },
+    { t: "Recibila al instante", x: "Te llega por email el link de Framer o el archivo del tema apenas se acredita el pago." },
+    { t: "Publicá", x: "Seguí la guía y los videos, cambiá la marca y publicá. Si es para un cliente, le mandás el kit de entrega." },
   ];
   return (
-    <section id="how-it-works" className="scroll-mt-20 bg-ink py-24 text-paper md:py-36">
+    <section id="como-funciona" className="scroll-mt-20 bg-ink py-24 text-paper md:py-36">
       <div className="container-x">
         <SectionHeading
           inverse
-          eyebrow="How it works"
+          eyebrow="Cómo funciona"
           title={
             <>
-              From demo to live site, <span className="serif-accent text-vermilion">in four steps.</span>
+              De la demo a tu web online, <span className="serif-accent text-vermilion">en cuatro pasos.</span>
             </>
           }
-          text="No accounts to create, no installs for Framer templates, no waiting for an email from a person."
+          text="Sin crear cuentas, sin instalar nada y sin esperar a que alguien te responda un email."
         />
         <ol className="mt-16 grid gap-px overflow-hidden rounded-[20px] bg-paper/10 md:grid-cols-4">
           {steps.map((s, i) => (
             <Reveal as="li" key={s.t} delay={i * 100} className="flex flex-col bg-ink p-8 md:min-h-[320px] md:p-9">
-              <span className="font-mono text-[12px] text-paper/50">STEP {String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-[12px] text-paper/50">PASO {String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-20 text-[28px] font-medium tracking-[-0.035em]">{s.t}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-paper/65">{s.x}</p>
             </Reveal>
           ))}
         </ol>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-[13px] text-paper/55">
-          <span className="flex items-center gap-2"><IconBolt size={15} /> Instant, automatic delivery</span>
-          <span>Prices in USD</span>
-          <span>Taxes handled at checkout</span>
-          <span>Free updates</span>
+          <span className="flex items-center gap-2"><IconBolt size={15} /> Entrega automática</span>
+          <span>Precios finales en pesos</span>
+          <span>Factura C</span>
+          <span>Actualizaciones gratis</span>
         </div>
       </div>
     </section>
@@ -345,18 +345,18 @@ export function Testimonials() {
   return (
     <section className="container-x py-24 md:py-36">
       <SectionHeading
-        eyebrow="What buyers say"
+        eyebrow="Opiniones"
         title={
           <>
-            Built for people who <span className="serif-accent">deliver for clients.</span>
+            Hechas para quienes <span className="serif-accent">entregan a clientes.</span>
           </>
         }
-        text="These are sample testimonials — placeholder content, not real customers. They will be replaced with real, permissioned reviews after launch."
+        text="Estos testimonios son de ejemplo: contenido de muestra, no clientes reales. Se van a reemplazar por opiniones reales y autorizadas después del lanzamiento."
       />
       <div className="mt-14 grid gap-4 md:grid-cols-3">
         {sampleTestimonials.map((t, i) => (
           <Reveal key={i} delay={i * 90} className="flex flex-col rounded-[20px] bg-paper-2 p-8 ring-1 ring-line">
-            <span className="eyebrow w-fit rounded-full border border-dashed border-line-strong px-2.5 py-1.5 text-muted">Sample · placeholder</span>
+            <span className="eyebrow w-fit rounded-full border border-dashed border-line-strong px-2.5 py-1.5 text-muted">Ejemplo · contenido de muestra</span>
             <blockquote className="mt-8 flex-1 text-[19px] leading-[1.45] tracking-[-0.015em]">“{t.quote}”</blockquote>
             <figcaption className="mt-10 flex items-center justify-between border-t border-line pt-5 text-[14px]">
               <span>
@@ -378,13 +378,13 @@ export function HomeFaq() {
     <section className="container-x pb-24 md:pb-36">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Eyebrow dot>FAQ</Eyebrow>
+          <Eyebrow dot>Preguntas frecuentes</Eyebrow>
           <h2 className="mt-5 text-headline font-semibold">
-            Questions, <span className="serif-accent">answered.</span>
+            Preguntas, <span className="serif-accent">respondidas.</span>
           </h2>
-          <p className="mt-6 max-w-xs leading-relaxed text-muted">Licensing, delivery, refunds and platforms — the essentials before you buy.</p>
-          <ButtonLink href="/faq" variant="secondary" className="mt-8">
-            All questions <IconArrowRight size={16} />
+          <p className="mt-6 max-w-xs leading-relaxed text-muted">Licencias, entrega, pagos y reembolsos: lo esencial antes de comprar.</p>
+          <ButtonLink href="/preguntas-frecuentes" variant="secondary" className="mt-8">
+            Todas las preguntas <IconArrowRight size={16} />
           </ButtonLink>
         </div>
         <Accordion items={homeFaqs} className="lg:col-span-8" />
@@ -400,14 +400,14 @@ export function FinalCta() {
       <div className="grain relative overflow-hidden rounded-[28px] bg-vermilion px-6 py-20 text-ink md:px-16 md:py-28">
         <div className="relative grid gap-10 md:grid-cols-12 md:items-end">
           <h2 className="text-display font-semibold md:col-span-8">
-            Pick a template. <span className="serif-accent">Launch this week.</span>
+            Elegí tu plantilla. <span className="serif-accent">Lanzá esta semana.</span>
           </h2>
           <div className="flex flex-wrap gap-3 md:col-span-4 md:justify-end">
-            <ButtonLink href="/templates" size="lg">
-              Browse templates <IconArrowRight size={16} />
+            <ButtonLink href="/plantillas" size="lg">
+              Ver plantillas <IconArrowRight size={16} />
             </ButtonLink>
-            <ButtonLink href="/contact" variant="secondary" size="lg" className="border-ink/25">
-              Ask a question
+            <ButtonLink href="/contacto" variant="secondary" size="lg" className="border-ink/25">
+              Hacer una consulta
             </ButtonLink>
           </div>
         </div>

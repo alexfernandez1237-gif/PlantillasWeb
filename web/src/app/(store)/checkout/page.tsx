@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { CheckoutView } from "@/components/store/checkout-view";
+import { fulfillmentReady } from "@/lib/fulfillment";
 import { getPaymentProvider } from "@/lib/payments";
 
-export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
-// Reads server configuration (whether payments are connected) at request time.
+export const metadata: Metadata = { title: "Finalizar compra", robots: { index: false } };
+// Lee la configuración del servidor (si los pagos están habilitados) en cada pedido.
 export const dynamic = "force-dynamic";
 
 export default function CheckoutPage() {
-  const provider = getPaymentProvider();
-  return <CheckoutView paymentsEnabled={provider.isConfigured()} providerName={provider.name} />;
+  return <CheckoutView paymentsEnabled={getPaymentProvider().isConfigured()} deliveryEnabled={fulfillmentReady().ok} />;
 }

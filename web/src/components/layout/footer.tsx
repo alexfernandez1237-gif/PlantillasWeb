@@ -5,31 +5,32 @@ import { LogoMark } from "./logo";
 
 const columns = [
   {
-    title: "Templates",
+    title: "Plantillas",
     links: [
-      { label: "All templates", href: "/templates" },
-      { label: "New releases", href: "/templates?sort=newest" },
-      { label: "Free templates", href: "/templates?q=free" },
-      { label: "Framer", href: "/templates?platform=framer" },
-      { label: "Shopify", href: "/templates?platform=shopify" },
+      { label: "Todas las plantillas", href: "/plantillas" },
+      { label: "Novedades", href: "/plantillas?orden=newest" },
+      { label: "Plantillas gratis", href: "/plantillas?q=gratis" },
+      { label: "Framer", href: "/plantillas?plataforma=framer" },
+      { label: "Shopify", href: "/plantillas?plataforma=shopify" },
     ],
   },
-  { title: "Categories", links: categories.map((c) => ({ label: c.name, href: `/categories/${c.id}` })) },
+  { title: "Rubros", links: categories.map((c) => ({ label: c.name, href: `/categorias/${c.id}` })) },
   {
-    title: "Company",
+    title: "Plinto",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-      { label: "FAQ", href: "/faq" },
+      { label: "Nosotros", href: "/nosotros" },
+      { label: "Contacto", href: "/contacto" },
+      { label: "Preguntas frecuentes", href: "/preguntas-frecuentes" },
     ],
   },
   {
-    title: "Legal",
+    title: "Legales",
     links: [
-      { label: "License", href: "/license" },
-      { label: "Refund policy", href: "/refund-policy" },
-      { label: "Privacy policy", href: "/privacy" },
-      { label: "Terms & conditions", href: "/terms" },
+      { label: "Licencia de uso", href: "/licencia" },
+      { label: "Reembolsos", href: "/reembolsos" },
+      { label: "Botón de arrepentimiento", href: "/arrepentimiento" },
+      { label: "Privacidad", href: "/privacidad" },
+      { label: "Términos y condiciones", href: "/terminos" },
     ],
   },
 ];
@@ -42,10 +43,13 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="max-w-sm text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              Launch-ready websites, <span className="serif-accent text-vermilion">by industry.</span>
+              Webs listas para lanzar, <span className="serif-accent text-vermilion">pensadas para tu rubro.</span>
             </p>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-paper/60">
-              Made in {site.location.split(",")[0]}. Sold worldwide. Questions? <a className="underline decoration-paper/30 underline-offset-4 hover:decoration-paper" href={`mailto:${site.email}`}>{site.email}</a>
+              Hecho en {site.location.split(",")[0]}. ¿Consultas?{" "}
+              <a className="underline decoration-paper/30 underline-offset-4 hover:decoration-paper" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
             </p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8">
@@ -65,27 +69,47 @@ export function Footer() {
             ))}
           </div>
         </div>
+
         <div className="mt-20 flex items-end justify-between gap-6 overflow-hidden">
           <p className="select-none text-[clamp(5rem,2rem+15vw,17rem)] font-semibold leading-[0.78] tracking-[-0.07em] text-paper" aria-hidden>
             {site.name}
           </p>
           <LogoMark className="mb-[1.2vw] hidden size-[clamp(3rem,1rem+5vw,6.5rem)] text-paper sm:block" />
         </div>
-        <div className="mt-10 flex flex-col gap-3 border-t border-paper/15 pt-6 text-[12.5px] text-paper/55 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p>Orders are processed by {site.merchantOfRecord}, our merchant of record, which handles payments and sales tax.</p>
-          {social.length > 0 && (
-            <ul className="flex gap-4">
-              {social.map(([name, url]) => (
-                <li key={name}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-paper">
-                    {name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+
+        {/* Información obligatoria para consumidores (Argentina) */}
+        <div className="mt-10 grid gap-6 border-t border-paper/15 pt-6 text-[12.5px] text-paper/60 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <a
+              href={site.legal.consumerComplaintsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-lg border border-paper/20 px-4 py-3 leading-snug text-paper/85 transition-colors hover:border-paper/50"
+            >
+              Defensa de las y los Consumidores.
+              <br />
+              Para reclamos <span className="underline underline-offset-4">ingrese aquí</span>
+            </a>
+          </div>
+          <div className="space-y-1.5 md:col-span-4">
+            <p>{site.legal.ownerName || "Titular: a completar"} · CUIT {site.legal.cuit || "a completar"} · {site.legal.taxStatus}</p>
+            <p>{site.legal.address || "Domicilio: a completar"}</p>
+            <p>Pagos procesados por {site.paymentProvider}. Precios finales en pesos argentinos.</p>
+          </div>
+          <div className="flex items-start gap-4 md:col-span-3 md:justify-end">
+            {site.legal.dataFiscalUrl && (
+              <a href={site.legal.dataFiscalUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-paper">
+                Data fiscal (ARCA)
+              </a>
+            )}
+            {social.map(([name, url]) => (
+              <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-paper">
+                {name}
+              </a>
+            ))}
+          </div>
         </div>
+        <p className="mt-6 text-[12.5px] text-paper/45">© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
       </div>
     </footer>
   );

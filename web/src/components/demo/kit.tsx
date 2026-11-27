@@ -171,7 +171,7 @@ export function DNav({
       <DContainer className="flex h-[72px] items-center justify-between gap-6">
         {layout === "center" ? (
           <>
-            <nav aria-label="Primary" className="hidden flex-1 items-center gap-7 text-sm md:flex">
+            <nav aria-label="Principal" className="hidden flex-1 items-center gap-7 text-sm md:flex">
               {links.slice(0, Math.ceil(links.length / 2)).map((l) => (
                 <a key={l.label} href={l.href} className="opacity-80 transition-opacity hover:opacity-100">
                   {l.label}
@@ -198,7 +198,7 @@ export function DNav({
               <a href="#top" className="shrink-0">{brand}</a>
               {badge}
             </div>
-            <nav aria-label="Primary" className="hidden items-center gap-8 text-sm md:flex">
+            <nav aria-label="Principal" className="hidden items-center gap-8 text-sm md:flex">
               {links.map((l) => (
                 <a key={l.label} href={l.href} className="opacity-80 transition-opacity hover:opacity-100">
                   {l.label}
@@ -342,7 +342,7 @@ export function DFooter({
         )}
         <div className="mt-12 flex flex-col justify-between gap-3 border-t border-d-line pt-6 text-xs opacity-60 md:flex-row">
           <span>{note}</span>
-          <span>Demo content — fictional business. Template by Plinto.</span>
+          <span>Contenido de demostración: negocio ficticio. Plantilla de Plinto.</span>
         </div>
       </DContainer>
     </footer>

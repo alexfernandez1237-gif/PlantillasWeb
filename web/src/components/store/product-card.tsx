@@ -7,15 +7,15 @@ import { ProductStage } from "./product-media";
 
 export function PriceLabel({ product, className }: { product: Product; className?: string }) {
   const from = getFromPrice(product.slug);
-  if (product.status === "coming-soon") return <span className={cn("text-muted", className)}>Coming soon</span>;
-  if (from === 0) return <span className={className}>Free</span>;
+  if (product.status === "coming-soon") return <span className={cn("text-muted", className)}>Próximamente</span>;
+  if (from === 0) return <span className={className}>Gratis</span>;
   return <span className={cn("tabular-nums", className)}>{formatPrice(from)}</span>;
 }
 
 export function ProductCard({ product, priority = false, size = "card" }: { product: Product; priority?: boolean; size?: "card" | "large" }) {
   return (
     <article className="group relative">
-      <Link href={`/templates/${product.slug}`} className="block rounded-[18px] focus-visible:outline-offset-4" aria-label={`${product.name} — ${product.industry} template`}>
+      <Link href={`/plantillas/${product.slug}`} className="block rounded-[18px] focus-visible:outline-offset-4" aria-label={`${product.name} — plantilla para ${product.industry.toLowerCase()}`}>
         <div className="relative">
           <ProductStage product={product} priority={priority} size={size} />
           <ProductTags tags={product.tags} status={product.status} className="absolute left-4 top-4" />

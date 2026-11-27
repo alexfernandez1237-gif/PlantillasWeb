@@ -1,7 +1,7 @@
 /**
- * SAMPLE TESTIMONIALS — placeholder content.
- * These are not real customers. They are shown with a visible "Sample" label
- * and must be replaced with real, permissioned testimonials before launch.
+ * TESTIMONIOS DE MUESTRA — contenido de ejemplo.
+ * No son clientes reales. Se muestran con la etiqueta visible "Ejemplo"
+ * y hay que reemplazarlos por testimonios reales y autorizados antes de lanzar.
  */
 export interface Testimonial {
   quote: string;
@@ -13,23 +13,23 @@ export interface Testimonial {
 export const sampleTestimonials: Testimonial[] = [
   {
     quote:
-      "The menu CMS is the part my clients actually care about. I handed over the site with the editing video and haven't had a “can you change the prices” email since.",
-    name: "Sample name",
-    role: "Independent web designer",
-    product: "Sobremesa",
+      "La carta en el CMS es lo que a mis clientes de verdad les importa. Entregué la web con el video de edición y nunca más me pidieron “cambiame los precios”.",
+    name: "Nombre de ejemplo",
+    role: "Diseñadora web independiente",
+    product: "Restaurantes",
   },
   {
     quote:
-      "Packages with real scope changed the kind of inquiries we get. The brief form filters out half the calls we used to take.",
-    name: "Sample name",
-    role: "Founder, two-person studio",
-    product: "Norte",
+      "Mostrar los paquetes con alcance cambió el tipo de consultas que recibimos. El brief filtra la mitad de las llamadas que antes atendíamos.",
+    name: "Nombre de ejemplo",
+    role: "Fundador de un estudio de dos personas",
+    product: "Agencias",
   },
   {
     quote:
-      "Rebranding took an evening, not a week. Variables for everything, and the Spanish copy was ready for our clients in Madrid.",
-    name: "Sample name",
-    role: "Freelance developer",
-    product: "Fade",
+      "Cambiar la marca me llevó una tarde, no una semana. Todo funciona con variables y los textos ya venían en un español que suena natural.",
+    name: "Nombre de ejemplo",
+    role: "Desarrollador freelance",
+    product: "Barberías",
   },
 ];

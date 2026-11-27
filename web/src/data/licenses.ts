@@ -11,35 +11,23 @@ export interface LicenseInfo {
 export const licenses: Record<LicenseId, LicenseInfo> = {
   standard: {
     id: "standard",
-    name: "Standard",
-    short: "1 website",
-    description: "Use the template for one website — your own or a single client's.",
-    points: [
-      "One end website (personal or for one client)",
-      "Commercial use and unlimited edits",
-      "Free updates for the life of the product",
-    ],
+    name: "Estándar",
+    short: "1 sitio web",
+    description: "Para un sitio web: el tuyo o el de un cliente.",
+    points: ["Un sitio web (propio o de un cliente)", "Uso comercial y cambios ilimitados", "Actualizaciones gratis de por vida"],
   },
   studio: {
     id: "studio",
-    name: "Studio",
-    short: "Unlimited client sites",
-    description: "Build unlimited client websites from the template, for one studio of up to 5 people.",
-    points: [
-      "Unlimited client websites for your studio",
-      "Up to 5 team members",
-      "Client handoff kit for every project",
-    ],
+    name: "Estudio",
+    short: "Clientes ilimitados",
+    description: "Para hacer sitios ilimitados para tus clientes. Un estudio de hasta 5 personas.",
+    points: ["Sitios ilimitados para tus clientes", "Hasta 5 personas del equipo", "Kit de entrega para cada cliente"],
   },
   store: {
     id: "store",
-    name: "Single store",
-    short: "1 Shopify store",
-    description: "Install the theme on one Shopify store. Includes 12 months of updates and support.",
-    points: [
-      "One Shopify store",
-      "12 months of theme updates",
-      "Email support",
-    ],
+    name: "Tienda",
+    short: "1 tienda online",
+    description: "Para instalar el tema en una tienda. Incluye 12 meses de actualizaciones y soporte.",
+    points: ["Una tienda online", "12 meses de actualizaciones", "Soporte por email"],
   },
 };

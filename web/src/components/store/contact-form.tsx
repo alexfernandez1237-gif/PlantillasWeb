@@ -12,8 +12,8 @@ type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; delivery:
 
 export function ContactForm() {
   const params = useSearchParams();
-  const initialTopic: ContactTopic = params.get("topic") === "waitlist" ? "Release notification" : "Pre-sale question";
-  const initialProduct = params.get("product") ?? "";
+  const initialTopic: ContactTopic = params.get("tema") === "aviso" ? "Avisarme cuando salga" : "Consulta antes de comprar";
+  const initialProduct = params.get("plantilla") ?? "";
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -32,23 +32,23 @@ export function ContactForm() {
         return;
       }
       if (body.fieldErrors) setErrors(body.fieldErrors);
-      setStatus({ kind: "error", message: body.error ?? "Something went wrong. Please try again." });
+      setStatus({ kind: "error", message: body.error ?? "Algo salió mal. Probá de nuevo." });
     } catch {
-      setStatus({ kind: "error", message: `Network error. You can also email us at ${site.email}.` });
+      setStatus({ kind: "error", message: `Error de conexión. También podés escribirnos a ${site.email}.` });
     }
   }
 
   if (status.kind === "sent") {
     return (
       <div role="status" className="rounded-[20px] bg-paper-2 p-8 ring-1 ring-line">
-        <p className="text-xl font-medium">Message received.</p>
+        <p className="text-xl font-medium">¡Mensaje recibido!</p>
         <p className="mt-3 leading-relaxed text-muted">
           {status.delivery === "dev-log"
-            ? "Development mode: the message was stored locally in .data/contact-messages.jsonl (no email provider is configured)."
-            : `Thanks for writing. We reply ${site.supportResponse}.`}
+            ? "Modo desarrollo: el mensaje se guardó en .data/contact-messages.jsonl (no hay proveedor de email configurado)."
+            : `Gracias por escribirnos. Te respondemos ${site.supportResponse}.`}
         </p>
         <button type="button" onClick={() => setStatus({ kind: "idle" })} className={buttonClass("secondary", "md", "mt-6")}>
-          Send another message
+          Enviar otro mensaje
         </button>
       </div>
     );
@@ -58,7 +58,7 @@ export function ContactForm() {
   return (
     <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2" noValidate>
       <label className="block">
-        <span className="mb-2 block text-[14px]">Name</span>
+        <span className="mb-2 block text-[14px]">Nombre</span>
         <input name="name" required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "err-name" : undefined} className={cn(field, errors.name ? "border-vermilion" : "border-line-strong")} />
         {errors.name && <span id="err-name" className="mt-1.5 block text-[13px] text-vermilion-deep">{errors.name}</span>}
       </label>
@@ -68,7 +68,7 @@ export function ContactForm() {
         {errors.email && <span id="err-email" className="mt-1.5 block text-[13px] text-vermilion-deep">{errors.email}</span>}
       </label>
       <label className="block">
-        <span className="mb-2 block text-[14px]">Topic</span>
+        <span className="mb-2 block text-[14px]">Tema</span>
         <select name="topic" defaultValue={initialTopic} className={cn(field, "border-line-strong")}>
           {contactTopics.map((t) => (
             <option key={t}>{t}</option>
@@ -76,7 +76,7 @@ export function ContactForm() {
         </select>
       </label>
       <label className="block">
-        <span className="mb-2 block text-[14px]">Template <span className="text-muted">(optional)</span></span>
+        <span className="mb-2 block text-[14px]">Plantilla <span className="text-muted">(opcional)</span></span>
         <select name="product" defaultValue={initialProduct} className={cn(field, "border-line-strong")}>
           <option value="">—</option>
           {products.map((p) => (
@@ -85,22 +85,22 @@ export function ContactForm() {
         </select>
       </label>
       <label className="block sm:col-span-2">
-        <span className="mb-2 block text-[14px]">Message</span>
+        <span className="mb-2 block text-[14px]">Mensaje</span>
         <textarea name="message" required rows={6} aria-invalid={!!errors.message} aria-describedby={errors.message ? "err-message" : undefined} className={cn(field, "h-auto py-3", errors.message ? "border-vermilion" : "border-line-strong")} />
         {errors.message && <span id="err-message" className="mt-1.5 block text-[13px] text-vermilion-deep">{errors.message}</span>}
       </label>
       {/* Honeypot: hidden from people, tempting for bots */}
       <div aria-hidden className="absolute -left-[9999px] h-0 overflow-hidden">
         <label>
-          Website <input name="website" tabIndex={-1} autoComplete="off" />
+          Sitio web <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
       <div className="sm:col-span-2">
         <button type="submit" disabled={status.kind === "sending"} className={buttonClass("primary", "lg")}>
-          {status.kind === "sending" ? "Sending…" : "Send message"}
+          {status.kind === "sending" ? "Enviando…" : "Enviar mensaje"}
         </button>
         {status.kind === "error" && <p role="alert" className="mt-4 rounded-xl bg-vermilion/10 px-4 py-3 text-[14px] text-vermilion-deep">{status.message}</p>}
-        <p className="mt-4 text-[13px] text-muted">We use your details only to reply. See our <a href="/privacy" className="underline underline-offset-4">privacy policy</a>.</p>
+        <p className="mt-4 text-[13px] text-muted">Usamos tus datos solo para responderte. Ver la <a href="/privacidad" className="underline underline-offset-4">política de privacidad</a>.</p>
       </div>
     </form>
   );

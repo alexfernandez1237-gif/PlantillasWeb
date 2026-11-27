@@ -1,22 +1,22 @@
 /**
- * Live demo registry: maps a product slug to its demo page and theme.
- * To add a demo, create templates/<slug>.tsx exporting `theme` and `Page`, then register it here.
+ * Registro de demos: relaciona el slug de cada producto con su demo y su tema visual.
+ * Para sumar una demo: creá templates/<slug>.tsx exportando `theme` y `Page`, y registrala acá.
  */
 import type { ComponentType } from "react";
 import type { DemoTheme } from "./kit";
-import * as aperture from "./templates/aperture";
-import * as cohort from "./templates/cohort";
-import * as counsel from "./templates/counsel";
-import * as domus from "./templates/domus";
-import * as drop from "./templates/drop";
-import * as fade from "./templates/fade";
-import * as folioLite from "./templates/folio-lite";
-import * as folioPro from "./templates/folio-pro";
-import * as norte from "./templates/norte";
-import * as orbit from "./templates/orbit";
-import * as rep from "./templates/rep";
-import * as ritual from "./templates/ritual";
-import * as sobremesa from "./templates/sobremesa";
+import * as cursos from "./templates/landing-para-cursos";
+import * as lanzamientos from "./templates/landing-para-lanzamientos";
+import * as portfolioGratis from "./templates/portfolio-gratis";
+import * as portfolioProfesional from "./templates/portfolio-profesional";
+import * as cosmetica from "./templates/tienda-de-cosmetica";
+import * as ropa from "./templates/tienda-de-ropa";
+import * as agencias from "./templates/web-para-agencias";
+import * as barberias from "./templates/web-para-barberias";
+import * as estudiosJuridicos from "./templates/web-para-estudios-juridicos";
+import * as fotografos from "./templates/web-para-fotografos";
+import * as gimnasios from "./templates/web-para-gimnasios";
+import * as inmobiliarias from "./templates/web-para-inmobiliarias";
+import * as restaurantes from "./templates/web-para-restaurantes";
 
 export interface DemoEntry {
   theme: DemoTheme;
@@ -24,19 +24,19 @@ export interface DemoEntry {
 }
 
 export const demos: Record<string, DemoEntry> = {
-  norte,
-  sobremesa,
-  domus,
-  "folio-pro": folioPro,
-  "folio-lite": folioLite,
-  aperture,
-  fade,
-  rep,
-  cohort,
-  orbit,
-  counsel,
-  drop,
-  ritual,
+  "web-para-agencias": agencias,
+  "web-para-restaurantes": restaurantes,
+  "web-para-inmobiliarias": inmobiliarias,
+  "portfolio-profesional": portfolioProfesional,
+  "portfolio-gratis": portfolioGratis,
+  "web-para-fotografos": fotografos,
+  "web-para-barberias": barberias,
+  "web-para-gimnasios": gimnasios,
+  "landing-para-cursos": cursos,
+  "landing-para-lanzamientos": lanzamientos,
+  "web-para-estudios-juridicos": estudiosJuridicos,
+  "tienda-de-ropa": ropa,
+  "tienda-de-cosmetica": cosmetica,
 };
 
 export function hasDemo(slug: string): boolean {

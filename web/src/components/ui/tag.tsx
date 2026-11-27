@@ -8,10 +8,10 @@ const styles: Record<Tag | "coming-soon", string> = {
   "coming-soon": "border border-line-strong bg-paper/80 text-ink backdrop-blur",
 };
 const labels: Record<Tag | "coming-soon", string> = {
-  new: "New",
-  featured: "Featured",
-  free: "Free",
-  "coming-soon": "Coming soon",
+  new: "Nueva",
+  featured: "Destacada",
+  free: "Gratis",
+  "coming-soon": "Próximamente",
 };
 
 export function ProductTags({ tags, status, className }: { tags: Tag[]; status: ProductStatus; className?: string }) {

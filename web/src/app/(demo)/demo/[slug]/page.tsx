@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = getProduct(slug);
   if (!product) return {};
   return {
-    title: `${product.name} — Live demo`,
-    description: `Live demo of ${product.name}, ${product.summary}`,
+    title: `${product.name} — Demo en vivo`,
+    description: `Demo en vivo de la ${product.name}. ${product.summary}`,
     robots: { index: false, follow: true },
   };
 }
@@ -32,7 +32,7 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
       <Page />
       <DemoBar
         slug={product.slug}
-        name={product.name}
+        name={product.shortName}
         number={product.number}
         price={product.status === "coming-soon" ? null : getFromPrice(product.slug)}
       />

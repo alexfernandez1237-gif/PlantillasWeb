@@ -9,7 +9,7 @@ import { BrowserFrame, PhoneFrame } from "./frames";
 export function ProductGallery({ name, images, fallback }: { name: string; images: PreviewImage[]; fallback: React.ReactNode }) {
   const [index, setIndex] = useState(0);
   const current = images[index];
-  const isMobile = current?.label.toLowerCase().includes("mobile");
+  const isMobile = current?.label.toLowerCase().includes("celular");
   return (
     <div>
       <div className="grain relative aspect-[16/11] overflow-hidden rounded-[22px] bg-mist">
@@ -30,20 +30,20 @@ export function ProductGallery({ name, images, fallback }: { name: string; image
         {current && <p className="eyebrow absolute bottom-4 left-5 hidden text-muted sm:block">{current.label}</p>}
       </div>
       {images.length > 1 && (
-        <div className="mt-3 grid grid-cols-4 gap-3" role="group" aria-label="Gallery images">
+        <div className="mt-3 grid grid-cols-4 gap-3" role="group" aria-label="Imágenes de la galería">
           {images.map((img, i) => (
             <button
               key={img.src}
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={`Show ${img.label}`}
+              aria-label={`Ver ${img.label}`}
               aria-pressed={i === index}
               className={cn(
                 "relative aspect-[16/10] overflow-hidden rounded-xl bg-mist ring-1 transition",
                 i === index ? "ring-2 ring-ink" : "ring-line hover:ring-line-strong",
               )}
             >
-              <Image src={img.src} alt="" fill sizes="160px" className={cn("object-top", img.label.toLowerCase().includes("mobile") ? "object-contain p-1.5" : "object-cover")} />
+              <Image src={img.src} alt="" fill sizes="160px" className={cn("object-top", img.label.toLowerCase().includes("celular") ? "object-contain p-1.5" : "object-cover")} />
             </button>
           ))}
         </div>

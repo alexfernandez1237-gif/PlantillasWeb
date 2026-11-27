@@ -1,18 +1,18 @@
 import { site } from "@/data/site";
 
-const formatter = new Intl.NumberFormat("en-US", {
+const formatter = new Intl.NumberFormat(site.locale, {
   style: "currency",
   currency: site.currency,
   maximumFractionDigits: 0,
 });
 
 export function formatPrice(amount: number): string {
-  if (amount === 0) return "Free";
+  if (amount === 0) return "Gratis";
   return formatter.format(amount);
 }
 
 export function formatDate(iso: string): string {
-  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
+  return new Date(iso + "T12:00:00Z").toLocaleDateString(site.locale, {
     year: "numeric",
     month: "short",
     day: "numeric",

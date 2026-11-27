@@ -5,9 +5,11 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
 ## Cómo trabajar con el usuario
 
 - Escribile en español rioplatense, con voseo.
-- Las plantillas y la tienda se escriben en inglés como idioma principal, con una versión en español nativo. El español no tiene que ser una traducción automática.
+- **Foco actual (decisión del 27/11/2026): vender solo en Argentina.** La tienda y las plantillas están en español rioplatense y los precios en pesos (ARS). Las plantillas pueden traer una versión en inglés como extra.
+- Nombres de producto descriptivos, sin marcas inventadas: "Web para Inmobiliarias", "Web para Restaurantes", etc.
 - Separá siempre los datos verificados de las estimaciones. Usá las etiquetas [V], [S], [E] y [R] que se explican al principio del plan.
 - No mezcles facturación, beneficio y caja.
+- El plan de negocios (`docs/plan-de-negocios.md`) se escribió para el mercado internacional, con USD y Polar. Sus supuestos de precios y de cobro no aplican al foco actual en Argentina.
 
 ## Cuando se pida desarrollar una plantilla
 
@@ -36,11 +38,17 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
   1. Creá `web/src/components/demo/templates/<slug>.tsx`.
   2. Registrala en `registry.ts`.
   3. Corré `npm run previews -- <slug>` para generar las capturas.
-- No simules pagos ni confirmaciones de compra. El checkout usa Polar mediante `web/src/lib/payments/`.
+- No simules pagos ni confirmaciones de compra. El checkout usa Mercado Pago mediante `web/src/lib/payments/`.
+- Las rutas están en español: `/plantillas`, `/categorias`, `/carrito`, `/arrepentimiento`, etc.
 - Antes de commitear, corré `npm run build` y `npm run test:e2e` (con el servidor levantado).
 
 ## Decisiones vigentes
 
-- Cobro con **Polar** como merchant of record. Paddle y Gumroad quedan como respaldo. **Lemon Squeezy no**: cierra el 31/03/2027.
-- La tienda propia es un desarrollo propio en `web/` (Next.js), que reemplaza a la opción "tienda en Framer" del plan. Las plantillas que se venden se construyen en Framer, y en Shopify para la fase 3.
-- Los temas de Shopify dependen de llegar a USD 1.500 de facturación por mes en el mes 8.
+- Mercado: Argentina. Moneda: ARS, con precios finales.
+- Cobro con **Mercado Pago Checkout Pro** (`web/src/lib/payments/mercadopago.ts`). Polar quedó descartado mientras el foco sea local.
+- Obligaciones legales cubiertas en la tienda:
+  - botón de arrepentimiento (Res. SCI 424/2020);
+  - enlace a Defensa del Consumidor (Res. SCI 274/2021);
+  - privacidad según la Ley 25.326.
+- La tienda propia es un desarrollo propio en `web/` (Next.js). Las plantillas que se venden se construyen en Framer.
+- Las tiendas de ecommerce (ropa y cosmética) están en "Próximamente". Antes de construirlas hay que decidir entre Shopify y Tiendanube.

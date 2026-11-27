@@ -9,7 +9,7 @@ export function emailConfigured(): boolean {
 export async function sendEmail(msg: { to: string | string[]; subject: string; html: string; text: string; replyTo?: string }) {
   const key = env.resendApiKey();
   const from = env.emailFrom();
-  if (!key || !from) throw new Error("Email is not configured (RESEND_API_KEY, EMAIL_FROM).");
+  if (!key || !from) throw new Error("El envío de emails no está configurado (RESEND_API_KEY, EMAIL_FROM).");
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },

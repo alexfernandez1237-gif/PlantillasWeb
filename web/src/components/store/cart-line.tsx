@@ -18,7 +18,7 @@ export function CartLine({ line, onNavigate }: { line: PricedLine; onNavigate?: 
   const preview = getPreviews(product.slug).desktop;
   return (
     <li className="flex gap-4 py-5">
-      <Link href={`/templates/${product.slug}`} onClick={onNavigate} className="relative block aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg bg-mist ring-1 ring-line">
+      <Link href={`/plantillas/${product.slug}`} onClick={onNavigate} className="relative block aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg bg-mist ring-1 ring-line">
         {preview ? (
           <Image src={preview.src} alt="" fill sizes="96px" className="object-cover object-top" />
         ) : (
@@ -28,7 +28,7 @@ export function CartLine({ line, onNavigate }: { line: PricedLine; onNavigate?: 
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <Link href={`/templates/${product.slug}`} onClick={onNavigate} className="font-medium tracking-[-0.01em] hover:underline">
+            <Link href={`/plantillas/${product.slug}`} onClick={onNavigate} className="font-medium tracking-[-0.01em] hover:underline">
               {product.name}
             </Link>
             <p className="text-[13px] text-muted">{product.industry}</p>
@@ -38,7 +38,7 @@ export function CartLine({ line, onNavigate }: { line: PricedLine; onNavigate?: 
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           {options.length > 1 ? (
             <label className="flex items-center gap-2 text-[13px]">
-              <span className="sr-only">License for {product.name}</span>
+              <span className="sr-only">Licencia para {product.name}</span>
               <select
                 value={line.license}
                 onChange={(e) => setLicense(product.slug, e.target.value as typeof line.license)}
@@ -52,9 +52,9 @@ export function CartLine({ line, onNavigate }: { line: PricedLine; onNavigate?: 
               </select>
             </label>
           ) : (
-            <span className="eyebrow text-muted">{licenses[line.license].name} license</span>
+            <span className="eyebrow text-muted">Licencia {licenses[line.license].name}</span>
           )}
-          <button type="button" onClick={() => remove(product.slug)} className="grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-ink" aria-label={`Remove ${product.name}`}>
+          <button type="button" onClick={() => remove(product.slug)} className="grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-ink" aria-label={`Quitar ${product.name}`}>
             <IconTrash size={16} />
           </button>
         </div>

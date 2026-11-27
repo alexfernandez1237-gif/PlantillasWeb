@@ -71,14 +71,14 @@ for (const slug of targets) {
     const desk = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
     await prepare(desk, url);
     const hero = await save(await desk.screenshot(), slug, "desktop", 2160);
-    const gallery = [{ ...hero, label: "Home — desktop" }];
+    const gallery = [{ ...hero, label: "Inicio — computadora" }];
     const total = await desk.evaluate(() => document.documentElement.scrollHeight);
     const stops = [0.33, 0.62].map((f) => Math.round((total - 900) * f));
     for (const [i, y] of stops.entries()) {
       await desk.evaluate((top) => window.scrollTo(0, top), y);
       await desk.waitForTimeout(300);
       const shot = await save(await desk.screenshot(), slug, `section-${i + 1}`, 2160);
-      gallery.push({ ...shot, label: `Sections — desktop (${i + 1})` });
+      gallery.push({ ...shot, label: `Secciones — computadora (${i + 1})` });
     }
     await desk.close();
 
@@ -87,11 +87,11 @@ for (const slug of targets) {
     await prepare(mob, url);
     const mobile = await save(await mob.screenshot(), slug, "mobile", 780);
     await mob.close();
-    gallery.push({ ...mobile, label: "Home — mobile" });
+    gallery.push({ ...mobile, label: "Inicio — celular" });
 
     manifest[slug] = {
-      desktop: { ...hero, label: "Home — desktop" },
-      mobile: { ...mobile, label: "Home — mobile" },
+      desktop: { ...hero, label: "Inicio — computadora" },
+      mobile: { ...mobile, label: "Inicio — celular" },
       gallery,
     };
     console.log("ok");

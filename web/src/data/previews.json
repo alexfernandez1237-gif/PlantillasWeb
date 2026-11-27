@@ -1,521 +1,521 @@
 {
-  "norte": {
+  "web-para-agencias": {
     "desktop": {
-      "src": "/previews/norte/desktop.webp",
+      "src": "/previews/web-para-agencias/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/norte/mobile.webp",
+      "src": "/previews/web-para-agencias/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/norte/desktop.webp",
+        "src": "/previews/web-para-agencias/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/norte/section-1.webp",
+        "src": "/previews/web-para-agencias/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/norte/section-2.webp",
+        "src": "/previews/web-para-agencias/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/norte/mobile.webp",
+        "src": "/previews/web-para-agencias/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "sobremesa": {
+  "web-para-restaurantes": {
     "desktop": {
-      "src": "/previews/sobremesa/desktop.webp",
+      "src": "/previews/web-para-restaurantes/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/sobremesa/mobile.webp",
+      "src": "/previews/web-para-restaurantes/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/sobremesa/desktop.webp",
+        "src": "/previews/web-para-restaurantes/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/sobremesa/section-1.webp",
+        "src": "/previews/web-para-restaurantes/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/sobremesa/section-2.webp",
+        "src": "/previews/web-para-restaurantes/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/sobremesa/mobile.webp",
+        "src": "/previews/web-para-restaurantes/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "domus": {
+  "web-para-inmobiliarias": {
     "desktop": {
-      "src": "/previews/domus/desktop.webp",
+      "src": "/previews/web-para-inmobiliarias/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/domus/mobile.webp",
+      "src": "/previews/web-para-inmobiliarias/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/domus/desktop.webp",
+        "src": "/previews/web-para-inmobiliarias/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/domus/section-1.webp",
+        "src": "/previews/web-para-inmobiliarias/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/domus/section-2.webp",
+        "src": "/previews/web-para-inmobiliarias/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/domus/mobile.webp",
+        "src": "/previews/web-para-inmobiliarias/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "folio-pro": {
+  "portfolio-profesional": {
     "desktop": {
-      "src": "/previews/folio-pro/desktop.webp",
+      "src": "/previews/portfolio-profesional/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/folio-pro/mobile.webp",
+      "src": "/previews/portfolio-profesional/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/folio-pro/desktop.webp",
+        "src": "/previews/portfolio-profesional/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/folio-pro/section-1.webp",
+        "src": "/previews/portfolio-profesional/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/folio-pro/section-2.webp",
+        "src": "/previews/portfolio-profesional/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/folio-pro/mobile.webp",
+        "src": "/previews/portfolio-profesional/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "folio-lite": {
+  "portfolio-gratis": {
     "desktop": {
-      "src": "/previews/folio-lite/desktop.webp",
+      "src": "/previews/portfolio-gratis/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/folio-lite/mobile.webp",
+      "src": "/previews/portfolio-gratis/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/folio-lite/desktop.webp",
+        "src": "/previews/portfolio-gratis/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/folio-lite/section-1.webp",
+        "src": "/previews/portfolio-gratis/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/folio-lite/section-2.webp",
+        "src": "/previews/portfolio-gratis/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/folio-lite/mobile.webp",
+        "src": "/previews/portfolio-gratis/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "aperture": {
+  "web-para-fotografos": {
     "desktop": {
-      "src": "/previews/aperture/desktop.webp",
+      "src": "/previews/web-para-fotografos/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/aperture/mobile.webp",
+      "src": "/previews/web-para-fotografos/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/aperture/desktop.webp",
+        "src": "/previews/web-para-fotografos/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/aperture/section-1.webp",
+        "src": "/previews/web-para-fotografos/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/aperture/section-2.webp",
+        "src": "/previews/web-para-fotografos/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/aperture/mobile.webp",
+        "src": "/previews/web-para-fotografos/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "fade": {
+  "web-para-barberias": {
     "desktop": {
-      "src": "/previews/fade/desktop.webp",
+      "src": "/previews/web-para-barberias/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/fade/mobile.webp",
+      "src": "/previews/web-para-barberias/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/fade/desktop.webp",
+        "src": "/previews/web-para-barberias/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/fade/section-1.webp",
+        "src": "/previews/web-para-barberias/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/fade/section-2.webp",
+        "src": "/previews/web-para-barberias/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/fade/mobile.webp",
+        "src": "/previews/web-para-barberias/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "rep": {
+  "web-para-gimnasios": {
     "desktop": {
-      "src": "/previews/rep/desktop.webp",
+      "src": "/previews/web-para-gimnasios/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/rep/mobile.webp",
+      "src": "/previews/web-para-gimnasios/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/rep/desktop.webp",
+        "src": "/previews/web-para-gimnasios/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/rep/section-1.webp",
+        "src": "/previews/web-para-gimnasios/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/rep/section-2.webp",
+        "src": "/previews/web-para-gimnasios/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/rep/mobile.webp",
+        "src": "/previews/web-para-gimnasios/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "cohort": {
+  "landing-para-cursos": {
     "desktop": {
-      "src": "/previews/cohort/desktop.webp",
+      "src": "/previews/landing-para-cursos/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/cohort/mobile.webp",
+      "src": "/previews/landing-para-cursos/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/cohort/desktop.webp",
+        "src": "/previews/landing-para-cursos/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/cohort/section-1.webp",
+        "src": "/previews/landing-para-cursos/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/cohort/section-2.webp",
+        "src": "/previews/landing-para-cursos/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/cohort/mobile.webp",
+        "src": "/previews/landing-para-cursos/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "orbit": {
+  "landing-para-lanzamientos": {
     "desktop": {
-      "src": "/previews/orbit/desktop.webp",
+      "src": "/previews/landing-para-lanzamientos/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/orbit/mobile.webp",
+      "src": "/previews/landing-para-lanzamientos/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/orbit/desktop.webp",
+        "src": "/previews/landing-para-lanzamientos/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/orbit/section-1.webp",
+        "src": "/previews/landing-para-lanzamientos/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/orbit/section-2.webp",
+        "src": "/previews/landing-para-lanzamientos/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/orbit/mobile.webp",
+        "src": "/previews/landing-para-lanzamientos/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "counsel": {
+  "web-para-estudios-juridicos": {
     "desktop": {
-      "src": "/previews/counsel/desktop.webp",
+      "src": "/previews/web-para-estudios-juridicos/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/counsel/mobile.webp",
+      "src": "/previews/web-para-estudios-juridicos/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/counsel/desktop.webp",
+        "src": "/previews/web-para-estudios-juridicos/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/counsel/section-1.webp",
+        "src": "/previews/web-para-estudios-juridicos/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/counsel/section-2.webp",
+        "src": "/previews/web-para-estudios-juridicos/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/counsel/mobile.webp",
+        "src": "/previews/web-para-estudios-juridicos/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "drop": {
+  "tienda-de-ropa": {
     "desktop": {
-      "src": "/previews/drop/desktop.webp",
+      "src": "/previews/tienda-de-ropa/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/drop/mobile.webp",
+      "src": "/previews/tienda-de-ropa/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/drop/desktop.webp",
+        "src": "/previews/tienda-de-ropa/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/drop/section-1.webp",
+        "src": "/previews/tienda-de-ropa/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/drop/section-2.webp",
+        "src": "/previews/tienda-de-ropa/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/drop/mobile.webp",
+        "src": "/previews/tienda-de-ropa/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   },
-  "ritual": {
+  "tienda-de-cosmetica": {
     "desktop": {
-      "src": "/previews/ritual/desktop.webp",
+      "src": "/previews/tienda-de-cosmetica/desktop.webp",
       "width": 2160,
       "height": 1350,
-      "label": "Home — desktop"
+      "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/ritual/mobile.webp",
+      "src": "/previews/tienda-de-cosmetica/mobile.webp",
       "width": 780,
       "height": 1688,
-      "label": "Home — mobile"
+      "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/ritual/desktop.webp",
+        "src": "/previews/tienda-de-cosmetica/desktop.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Home — desktop"
+        "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/ritual/section-1.webp",
+        "src": "/previews/tienda-de-cosmetica/section-1.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (1)"
+        "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/ritual/section-2.webp",
+        "src": "/previews/tienda-de-cosmetica/section-2.webp",
         "width": 2160,
         "height": 1350,
-        "label": "Sections — desktop (2)"
+        "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/ritual/mobile.webp",
+        "src": "/previews/tienda-de-cosmetica/mobile.webp",
         "width": 780,
         "height": 1688,
-        "label": "Home — mobile"
+        "label": "Inicio — celular"
       }
     ]
   }

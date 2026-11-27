@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Interactive demo widgets. These show buyers how each template behaves.
- * Nothing here sends data anywhere: forms and bookings are explicitly demo-only
- * and tell the visitor which provider the real template connects to.
+ * Widgets interactivos de las demos: muestran cómo se comporta cada plantilla.
+ * Nada de esto envía datos: los formularios y reservas son explícitamente de demostración
+ * y le cuentan al visitante con qué servicio se conecta la plantilla real.
  */
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { cn } from "@/lib/format";
@@ -17,7 +17,7 @@ export function DemoMenuToggle({ links, cta }: { links: { label: string; href: s
       <button
         type="button"
         aria-expanded={open}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? "Cerrar menú" : "Abrir menú"}
         onClick={() => setOpen((o) => !o)}
         className="grid size-10 place-items-center rounded-full border border-d-line"
       >
@@ -28,7 +28,7 @@ export function DemoMenuToggle({ links, cta }: { links: { label: string; href: s
       </button>
       {open && (
         <div className="absolute inset-x-0 top-full border-b border-d-line bg-d-bg px-5 pb-6 pt-2 shadow-xl">
-          <nav aria-label="Mobile" className="flex flex-col">
+          <nav aria-label="Menú móvil" className="flex flex-col">
             {links.map((l) => (
               <a key={l.label} href={l.href} onClick={() => setOpen(false)} className="border-b border-d-line py-4 text-lg">
                 {l.label}
@@ -74,14 +74,12 @@ function DemoNotice({ children }: { children: ReactNode }) {
 
 /* ───────────────────────── Restaurant menu ───────────────────────── */
 export type Diet = "V" | "VG" | "GF";
-const dietLabels: Record<Diet, string> = { V: "Vegetarian", VG: "Vegan", GF: "Gluten-free" };
+const dietLabels: Record<Diet, string> = { V: "Vegetariano", VG: "Vegano", GF: "Sin TACC" };
 
 export function MenuBoard({
   categories,
-  currency = "$",
 }: {
   categories: { id: string; name: string; items: { name: string; desc: string; price: number; tags: Diet[] }[] }[];
-  currency?: string;
 }) {
   const [active, setActive] = useState(categories[0]?.id ?? "");
   const [diets, setDiets] = useState<Diet[]>([]);
@@ -90,7 +88,7 @@ export function MenuBoard({
   return (
     <div>
       <div className="flex flex-col gap-6 border-b border-d-line pb-6 md:flex-row md:items-center md:justify-between">
-        <div role="tablist" aria-label="Menu sections" className="flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Secciones de la carta" className="flex flex-wrap gap-2">
           {categories.map((c) => (
             <button
               key={c.id}
@@ -107,8 +105,8 @@ export function MenuBoard({
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-sm" aria-label="Dietary filters">
-          <span className="mr-1 opacity-60">Filter:</span>
+        <div className="flex flex-wrap items-center gap-2 text-sm" aria-label="Filtros por dieta">
+          <span className="mr-1 opacity-60">Filtrar:</span>
           {(Object.keys(dietLabels) as Diet[]).map((d) => (
             <Pill key={d} active={diets.includes(d)} onClick={() => setDiets((cur) => (cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d]))}>
               {dietLabels[d]}
@@ -122,30 +120,27 @@ export function MenuBoard({
             <div className="flex items-baseline gap-3">
               <h4 className="d-display text-2xl">{it.name}</h4>
               <span className="mx-1 flex-1 border-b border-dotted border-current/30" aria-hidden />
-              <span className="tabular-nums">
-                {currency}
-                {it.price}
-              </span>
+              <span className="whitespace-nowrap tabular-nums">$ {it.price.toLocaleString("es-AR")}</span>
             </div>
             <p className="mt-2 max-w-md text-[15px] opacity-70">{it.desc}</p>
             {it.tags.length > 0 && (
               <p className="mt-3 flex gap-2">
                 {it.tags.map((t) => (
-                  <span key={t} title={dietLabels[t]} className="rounded-full border border-d-line px-2 py-0.5 text-[11px] font-semibold tracking-wide">
-                    {t}
+                  <span key={t} className="rounded-full border border-d-line px-2 py-0.5 text-[11px] font-semibold tracking-wide">
+                    {dietLabels[t]}
                   </span>
                 ))}
               </p>
             )}
           </li>
         ))}
-        {items.length === 0 && <li className="py-10 opacity-70">No dishes match these filters in this section.</li>}
+        {items.length === 0 && <li className="py-10 opacity-70">No hay platos con estos filtros en esta sección.</li>}
       </ul>
     </div>
   );
 }
 
-/* ───────────────────────── Next days helper (client only, avoids SSR mismatch) ───────────────────────── */
+/* ───────────────────────── Próximos días (solo en el cliente, evita diferencias con el SSR) ───────────────────────── */
 function useNextDays(count: number) {
   const [days, setDays] = useState<{ key: string; label: string; sub: string }[]>([]);
   useEffect(() => {
@@ -155,8 +150,8 @@ function useNextDays(count: number) {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
       out.push({
         key: d.toISOString().slice(0, 10),
-        label: i === 0 ? "Today" : i === 1 ? "Tomorrow" : d.toLocaleDateString("en-US", { weekday: "short" }),
-        sub: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+        label: i === 0 ? "Hoy" : i === 1 ? "Mañana" : d.toLocaleDateString("es-AR", { weekday: "short" }).replace(".", ""),
+        sub: d.toLocaleDateString("es-AR", { day: "numeric", month: "short" }).replace(".", ""),
       });
     }
     setDays(out);
@@ -175,20 +170,20 @@ export function ReservationPicker({ times, provider }: { times: string[]; provid
   return (
     <div className="rounded-d border border-d-line bg-d-bg p-6 md:p-8">
       <div className="flex items-center justify-between">
-        <span className="text-sm opacity-70">Guests</span>
+        <span className="text-sm opacity-70">Personas</span>
         <div className="flex items-center gap-4">
-          <button type="button" aria-label="Fewer guests" onClick={() => setParty((p) => Math.max(1, p - 1))} className="grid size-9 place-items-center rounded-full border border-d-line">
+          <button type="button" aria-label="Menos personas" onClick={() => setParty((p) => Math.max(1, p - 1))} className="grid size-9 place-items-center rounded-full border border-d-line">
             −
           </button>
           <span className="d-display w-6 text-center text-2xl tabular-nums" aria-live="polite">
             {party}
           </span>
-          <button type="button" aria-label="More guests" onClick={() => setParty((p) => Math.min(12, p + 1))} className="grid size-9 place-items-center rounded-full border border-d-line">
+          <button type="button" aria-label="Más personas" onClick={() => setParty((p) => Math.min(12, p + 1))} className="grid size-9 place-items-center rounded-full border border-d-line">
             +
           </button>
         </div>
       </div>
-      <p className="mt-6 text-sm opacity-70">Date</p>
+      <p className="mt-6 text-sm opacity-70">Día</p>
       <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
         {days.map((d) => (
           <button
@@ -203,7 +198,7 @@ export function ReservationPicker({ times, provider }: { times: string[]; provid
           </button>
         ))}
       </div>
-      <p className="mt-6 text-sm opacity-70">Time</p>
+      <p className="mt-6 text-sm opacity-70">Horario</p>
       <div className="mt-3 grid grid-cols-4 gap-2">
         {times.map((t) => (
           <button
@@ -223,11 +218,11 @@ export function ReservationPicker({ times, provider }: { times: string[]; provid
         onClick={() => setSubmitted(true)}
         className="mt-7 h-12 w-full rounded-d bg-d-fg text-d-bg transition-opacity disabled:opacity-40"
       >
-        {time ? `Request table for ${party} at ${time}` : "Choose a time"}
+        {time ? `Pedir mesa para ${party} a las ${time}` : "Elegí un horario"}
       </button>
       {submitted && (
         <DemoNotice>
-          Demo only — no reservation was made. In the template, this step hands off to {provider}.
+          Esto es una demo: no se hizo ninguna reserva. En la plantilla, este paso se conecta con {provider}.
         </DemoNotice>
       )}
     </div>
@@ -256,7 +251,7 @@ export function BookingPicker({
     <div className="grid gap-8 lg:grid-cols-12">
       <div className="space-y-10 lg:col-span-8">
         <fieldset>
-          <legend className="d-display mb-4 text-2xl">1 · Service</legend>
+          <legend className="d-display mb-4 text-2xl">1 · Servicio</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {services.map((s, i) => (
               <button
@@ -270,13 +265,13 @@ export function BookingPicker({
                   <span className="block font-medium">{s.name}</span>
                   <span className="text-sm opacity-70">{s.duration}</span>
                 </span>
-                <span className="d-display text-2xl">${s.price}</span>
+                <span className="d-display whitespace-nowrap text-2xl">$ {s.price.toLocaleString("es-AR")}</span>
               </button>
             ))}
           </div>
         </fieldset>
         <fieldset disabled={service === null} className="transition-opacity disabled:opacity-40">
-          <legend className="d-display mb-4 text-2xl">2 · Barber</legend>
+          <legend className="d-display mb-4 text-2xl">2 · Barbero</legend>
           <div className="grid grid-cols-3 gap-3">
             {staff.map((b, i) => (
               <button key={b.name} type="button" aria-pressed={barber === i} onClick={() => setBarber(i)} className="group text-left">
@@ -290,7 +285,7 @@ export function BookingPicker({
           </div>
         </fieldset>
         <fieldset disabled={barber === null} className="transition-opacity disabled:opacity-40">
-          <legend className="d-display mb-4 text-2xl">3 · Day & time</legend>
+          <legend className="d-display mb-4 text-2xl">3 · Día y horario</legend>
           <div className="no-scrollbar flex gap-2 overflow-x-auto">
             {days.map((d) => (
               <button
@@ -321,17 +316,17 @@ export function BookingPicker({
         </fieldset>
       </div>
       <aside className="h-fit rounded-d border border-d-line p-6 lg:sticky lg:top-6 lg:col-span-4">
-        <p className="text-xs uppercase tracking-[0.16em] opacity-60">Your booking · step {Math.min(step, 4)} of 4</p>
+        <p className="text-xs uppercase tracking-[0.16em] opacity-60">Tu turno · paso {Math.min(step, 4)} de 4</p>
         <dl className="mt-5 space-y-3 text-sm">
-          <div className="flex justify-between gap-4"><dt className="opacity-60">Service</dt><dd>{service !== null ? services[service]?.name : "—"}</dd></div>
-          <div className="flex justify-between gap-4"><dt className="opacity-60">Barber</dt><dd>{barber !== null ? staff[barber]?.name : "—"}</dd></div>
-          <div className="flex justify-between gap-4"><dt className="opacity-60">When</dt><dd>{day && time ? `${days.find((d) => d.key === day)?.label} · ${time}` : "—"}</dd></div>
-          <div className="flex justify-between gap-4 border-t border-d-line pt-3 text-base"><dt>Total</dt><dd className="d-display text-2xl">{service !== null ? `$${services[service]?.price}` : "—"}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="opacity-60">Servicio</dt><dd>{service !== null ? services[service]?.name : "—"}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="opacity-60">Barbero</dt><dd>{barber !== null ? staff[barber]?.name : "—"}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="opacity-60">Cuándo</dt><dd>{day && time ? `${days.find((d) => d.key === day)?.label} · ${time}` : "—"}</dd></div>
+          <div className="flex justify-between gap-4 border-t border-d-line pt-3 text-base"><dt>Total</dt><dd className="d-display text-2xl">{service !== null ? `$ ${services[service]?.price.toLocaleString("es-AR")}` : "—"}</dd></div>
         </dl>
         <button type="button" disabled={step < 4} onClick={() => setSubmitted(true)} className="mt-6 h-12 w-full rounded-d bg-d-accent text-d-accent-fg transition-opacity disabled:opacity-40">
-          Confirm booking
+          Confirmar turno
         </button>
-        {submitted && <DemoNotice>Demo only — nothing was booked. The template hands this off to {provider}.</DemoNotice>}
+        {submitted && <DemoNotice>Esto es una demo: no se reservó ningún turno. La plantilla lo deriva a {provider}.</DemoNotice>}
       </aside>
     </div>
   );
@@ -345,14 +340,14 @@ export function ScheduleBoard({
   days: string[];
   classes: { day: string; time: string; name: string; type: string; coach: string; level: string; duration: string }[];
 }) {
-  const types = useMemo(() => ["All", ...Array.from(new Set(classes.map((c) => c.type)))], [classes]);
+  const types = useMemo(() => ["Todas", ...Array.from(new Set(classes.map((c) => c.type)))], [classes]);
   const [day, setDay] = useState(days[0] ?? "");
-  const [type, setType] = useState("All");
-  const list = classes.filter((c) => c.day === day && (type === "All" || c.type === type));
+  const [type, setType] = useState("Todas");
+  const list = classes.filter((c) => c.day === day && (type === "Todas" || c.type === type));
   return (
     <div>
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div role="tablist" aria-label="Day" className="no-scrollbar flex gap-1 overflow-x-auto">
+        <div role="tablist" aria-label="Día" className="no-scrollbar flex gap-1 overflow-x-auto">
           {days.map((d) => (
             <button
               key={d}
@@ -386,7 +381,7 @@ export function ScheduleBoard({
             </span>
           </li>
         ))}
-        {list.length === 0 && <li className="py-10 opacity-70">No classes of this type on {day}.</li>}
+        {list.length === 0 && <li className="py-10 opacity-70">No hay clases de este tipo el {day}.</li>}
       </ul>
     </div>
   );
@@ -403,10 +398,10 @@ export function PlanToggle({
   const [yearly, setYearly] = useState(true);
   return (
     <div>
-      <div className="mb-10 inline-flex rounded-full border border-d-line p-1 text-sm" role="group" aria-label="Billing period">
+      <div className="mb-10 inline-flex rounded-full border border-d-line p-1 text-sm" role="group" aria-label="Período de facturación">
         {[false, true].map((y) => (
           <button key={String(y)} type="button" aria-pressed={yearly === y} onClick={() => setYearly(y)} className={cn("rounded-full px-5 py-2", yearly === y && "bg-d-fg text-d-bg")}>
-            {y ? "Yearly · save 20%" : "Monthly"}
+            {y ? "Anual · ahorrá 20%" : "Mensual"}
           </button>
         ))}
       </div>
@@ -416,10 +411,10 @@ export function PlanToggle({
             <h3 className="d-display text-3xl">{p.name}</h3>
             <p className="mt-2 text-sm opacity-75">{p.blurb}</p>
             <p className="mt-8 flex items-baseline gap-1">
-              <span className="d-display text-6xl tabular-nums">${yearly ? p.yearly : p.monthly}</span>
-              <span className="text-sm opacity-70">/ month</span>
+              <span className="d-display text-5xl tabular-nums">$ {(yearly ? p.yearly : p.monthly).toLocaleString("es-AR")}</span>
+              <span className="text-sm opacity-70">/ mes</span>
             </p>
-            <p className="mt-1 text-xs opacity-60">{yearly ? "billed yearly" : "billed monthly"}</p>
+            <p className="mt-1 text-xs opacity-60">{yearly ? "pago anual" : "pago mensual"}</p>
             <ul className="mt-8 flex-1 space-y-3 text-sm">
               {p.features.map((f) => (
                 <li key={f} className="flex gap-3">
@@ -469,33 +464,33 @@ export function ListingSearch({ areas }: { areas: string[] }) {
   }
   return (
     <form onSubmit={onSubmit} className="rounded-d bg-d-bg p-3 text-d-fg shadow-2xl shadow-black/20">
-      <div className="mb-3 flex gap-1 px-1" role="group" aria-label="Operation">
+      <div className="mb-3 flex gap-1 px-1" role="group" aria-label="Operación">
         {(["buy", "rent"] as const).map((op) => (
-          <button key={op} type="button" aria-pressed={operation === op} onClick={() => setOperation(op)} className={cn("rounded-full px-4 py-1.5 text-sm capitalize", operation === op ? "bg-d-fg text-d-bg" : "opacity-70")}>
-            {op}
+          <button key={op} type="button" aria-pressed={operation === op} onClick={() => setOperation(op)} className={cn("rounded-full px-4 py-1.5 text-sm", operation === op ? "bg-d-fg text-d-bg" : "opacity-70")}>
+            {op === "buy" ? "Comprar" : "Alquilar"}
           </button>
         ))}
       </div>
       <div className="grid gap-2 md:grid-cols-[1.3fr_1fr_auto]">
         <label className="flex flex-col rounded-d border border-d-line px-4 py-2.5 text-xs">
-          <span className="opacity-60">Neighborhood</span>
+          <span className="opacity-60">Barrio</span>
           <select name="area" className="mt-0.5 bg-transparent text-[15px] outline-none">
-            <option value="">Any neighborhood</option>
+            <option value="">Todos los barrios</option>
             {areas.map((a) => (
               <option key={a}>{a}</option>
             ))}
           </select>
         </label>
         <label className="flex flex-col rounded-d border border-d-line px-4 py-2.5 text-xs">
-          <span className="opacity-60">Property type</span>
+          <span className="opacity-60">Tipo de propiedad</span>
           <select name="type" className="mt-0.5 bg-transparent text-[15px] outline-none">
-            <option>Any</option>
-            <option>House</option>
-            <option>Apartment</option>
-            <option>Loft</option>
+            <option value="Any">Todas</option>
+            <option value="House">Casa</option>
+            <option value="Apartment">Departamento</option>
+            <option value="Loft">Loft</option>
           </select>
         </label>
-        <button className="h-14 rounded-d bg-d-accent px-8 text-d-accent-fg md:h-auto">Search</button>
+        <button className="h-14 rounded-d bg-d-accent px-8 text-d-accent-fg md:h-auto">Buscar</button>
       </div>
     </form>
   );
@@ -520,47 +515,48 @@ export function ListingsBoard({ listings }: { listings: Listing[] }) {
   const results = listings
     .filter((l) => l.operation === operation && (type === "Any" || l.type === type) && (!area || l.area === area) && l.beds >= minBeds)
     .sort((a, b) => (sort === "price-asc" ? a.price - b.price : sort === "price-desc" ? b.price - a.price : 0));
-  const fmt = (n: number) => (operation === "rent" ? `$${n.toLocaleString("en-US")}/mo` : `$${n.toLocaleString("en-US")}`);
+  const fmt = (n: number) => (operation === "rent" ? `$ ${n.toLocaleString("es-AR")}/mes` : `USD ${n.toLocaleString("es-AR")}`);
+  const typeLabel: Record<string, string> = { Any: "Todas", House: "Casa", Apartment: "Depto.", Loft: "Loft" };
   return (
     <div>
       <div className="flex flex-col gap-4 border-b border-d-line pb-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {(["buy", "rent"] as const).map((op) => (
-            <Pill key={op} active={operation === op} onClick={() => setOperation(op)} className="capitalize">
-              {op === "buy" ? "For sale" : "For rent"}
+            <Pill key={op} active={operation === op} onClick={() => setOperation(op)}>
+              {op === "buy" ? "En venta" : "En alquiler"}
             </Pill>
           ))}
           <span className="mx-2 hidden h-6 w-px bg-d-line sm:block" />
           {["Any", "House", "Apartment", "Loft"].map((t) => (
             <Pill key={t} active={type === t} onClick={() => setType(t)}>
-              {t}
+              {typeLabel[t]}
             </Pill>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <label className="flex items-center gap-2">
-            <span className="opacity-60">Bedrooms</span>
+            <span className="opacity-60">Dormitorios</span>
             <select value={minBeds} onChange={(e) => setMinBeds(Number(e.target.value))} className="rounded-d border border-d-line bg-transparent px-3 py-2">
               {[0, 1, 2, 3, 4].map((n) => (
                 <option key={n} value={n}>
-                  {n === 0 ? "Any" : `${n}+`}
+                  {n === 0 ? "Todos" : `${n}+`}
                 </option>
               ))}
             </select>
           </label>
           <label className="flex items-center gap-2">
-            <span className="opacity-60">Sort</span>
+            <span className="opacity-60">Orden</span>
             <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded-d border border-d-line bg-transparent px-3 py-2">
-              <option value="new">Newest</option>
-              <option value="price-asc">Price ↑</option>
-              <option value="price-desc">Price ↓</option>
+              <option value="new">Más nuevas</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
             </select>
           </label>
         </div>
       </div>
       <p className="mt-6 text-sm opacity-70" aria-live="polite">
-        {results.length} {results.length === 1 ? "property" : "properties"}
-        {area ? ` in ${area}` : ""}
+        {results.length} {results.length === 1 ? "propiedad" : "propiedades"}
+        {area ? ` en ${area}` : ""}
       </p>
       <div className="mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {results.map((l) => (
@@ -575,14 +571,14 @@ export function ListingsBoard({ listings }: { listings: Listing[] }) {
               <div>
                 <h3 className="d-display text-2xl">{l.title}</h3>
                 <p className="mt-1 text-sm opacity-65">
-                  {l.area} · {l.type}
+                  {l.area} · {typeLabel[l.type]}
                 </p>
               </div>
               <p className="d-display whitespace-nowrap text-xl">{fmt(l.price)}</p>
             </div>
             <p className="mt-3 flex gap-4 border-t border-d-line pt-3 text-sm opacity-75">
-              <span>{l.beds} bd</span>
-              <span>{l.baths} ba</span>
+              <span>{l.beds} dorm.</span>
+              <span>{l.baths} baños</span>
               <span>{l.size} m²</span>
             </p>
           </article>
@@ -590,7 +586,7 @@ export function ListingsBoard({ listings }: { listings: Listing[] }) {
       </div>
       {results.length === 0 && (
         <p className="mt-10 rounded-d border border-dashed border-d-line p-8 text-center opacity-75">
-          No properties match. Try another neighborhood or fewer bedrooms.
+          No hay propiedades con estos filtros. Probá con otro barrio o menos dormitorios.
         </p>
       )}
     </div>
@@ -615,17 +611,17 @@ function recolor(spec: ArtSpec, hex: string): ArtSpec {
   return spec;
 }
 
-export function ShopGrid({ products, categories, cta = "Add to bag" }: { products: ShopProduct[]; categories: string[]; cta?: string }) {
-  const [cat, setCat] = useState("All");
+export function ShopGrid({ products, categories, cta = "Agregar al carrito" }: { products: ShopProduct[]; categories: string[]; cta?: string }) {
+  const [cat, setCat] = useState("Todo");
   const [colors, setColors] = useState<Record<string, number>>({});
   const [bag, setBag] = useState<{ id: string; name: string; price: number }[]>([]);
   const [showNote, setShowNote] = useState(false);
-  const list = products.filter((p) => cat === "All" || p.category === cat);
+  const list = products.filter((p) => cat === "Todo" || p.category === cat);
   const total = bag.reduce((s, b) => s + b.price, 0);
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        {["All", ...categories].map((c) => (
+        {["Todo", ...categories].map((c) => (
           <Pill key={c} active={c === cat} onClick={() => setCat(c)}>
             {c}
           </Pill>
@@ -655,10 +651,10 @@ export function ShopGrid({ products, categories, cta = "Add to bag" }: { product
                   <h3 className="text-[15px] font-medium">{p.name}</h3>
                   <p className="text-sm opacity-60">{p.meta ?? color?.name}</p>
                 </div>
-                <p className="tabular-nums">${p.price}</p>
+                <p className="whitespace-nowrap tabular-nums">$ {p.price.toLocaleString("es-AR")}</p>
               </div>
               {p.colors.length > 1 && (
-                <div className="mt-3 flex gap-2" role="group" aria-label={`${p.name} colors`}>
+                <div className="mt-3 flex gap-2" role="group" aria-label={`Colores de ${p.name}`}>
                   {p.colors.map((c, i) => (
                     <button
                       key={c.name}
@@ -677,29 +673,29 @@ export function ShopGrid({ products, categories, cta = "Add to bag" }: { product
         })}
       </div>
       {bag.length > 0 && (
-        <div className="fixed bottom-24 right-4 z-40 w-[min(360px,calc(100vw-2rem))] rounded-d border border-d-line bg-d-bg p-5 text-d-fg shadow-2xl md:bottom-28 md:right-6" role="region" aria-label="Demo bag">
+        <div className="fixed bottom-24 right-4 z-40 w-[min(360px,calc(100vw-2rem))] rounded-d border border-d-line bg-d-bg p-5 text-d-fg shadow-2xl md:bottom-28 md:right-6" role="region" aria-label="Carrito de la demo">
           <div className="flex items-center justify-between">
-            <p className="font-medium">Bag ({bag.length})</p>
+            <p className="font-medium">Carrito ({bag.length})</p>
             <button type="button" className="text-sm opacity-60 hover:opacity-100" onClick={() => { setBag([]); setShowNote(false); }}>
-              Clear
+              Vaciar
             </button>
           </div>
           <ul className="mt-3 max-h-36 space-y-1.5 overflow-auto text-sm">
             {bag.map((b, i) => (
               <li key={i} className="flex justify-between gap-3">
                 <span className="truncate opacity-80">{b.name}</span>
-                <span className="tabular-nums">${b.price}</span>
+                <span className="whitespace-nowrap tabular-nums">$ {b.price.toLocaleString("es-AR")}</span>
               </li>
             ))}
           </ul>
           <div className="mt-4 flex items-center justify-between border-t border-d-line pt-3">
             <span className="text-sm opacity-60">Subtotal</span>
-            <span className="d-display text-xl">${total}</span>
+            <span className="d-display text-xl">$ {total.toLocaleString("es-AR")}</span>
           </div>
           <button type="button" onClick={() => setShowNote(true)} className="mt-4 h-11 w-full rounded-d bg-d-accent text-sm text-d-accent-fg">
-            Checkout
+            Finalizar compra
           </button>
-          {showNote && <DemoNotice>Demo storefront — in the theme, this opens Shopify checkout.</DemoNotice>}
+          {showNote && <DemoNotice>Esto es una demo: en el tema real, este botón abre el checkout de la tienda.</DemoNotice>}
         </div>
       )}
     </div>
@@ -707,7 +703,7 @@ export function ShopGrid({ products, categories, cta = "Add to bag" }: { product
 }
 
 /* ───────────────────────── Countdown ───────────────────────── */
-/** Counts down to the next given weekday/hour in the visitor's timezone. */
+/** Cuenta regresiva al próximo día/hora indicado, en el horario del visitante. */
 export function Countdown({ weekday = 5, hour = 18, className }: { weekday?: number; hour?: number; className?: string }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -726,9 +722,9 @@ export function Countdown({ weekday = 5, hour = 18, className }: { weekday?: num
     const s = Math.floor(diff / 1000);
     parts = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60].map((n) => String(n).padStart(2, "0"));
   }
-  const labels = ["Days", "Hours", "Min", "Sec"];
+  const labels = ["Días", "Horas", "Min", "Seg"];
   return (
-    <div className={cn("flex gap-2", className)} role="timer" aria-label="Countdown">
+    <div className={cn("flex gap-2", className)} role="timer" aria-label="Cuenta regresiva">
       {parts.map((p, i) => (
         <div key={labels[i]} className="min-w-[68px] rounded-d border border-current/20 px-3 py-2 text-center">
           <span className="d-display block text-3xl tabular-nums md:text-4xl">{p}</span>
@@ -753,7 +749,7 @@ export interface DemoField {
 export function DemoForm({
   fields,
   submitLabel,
-  provider = "Framer Forms or your form tool",
+  provider = "los formularios de Framer o tu herramienta de formularios",
   className,
   dark = false,
 }: {
@@ -806,7 +802,7 @@ export function DemoForm({
               ) : f.type === "select" ? (
                 <select name={f.name} required={f.required} className={input} defaultValue="">
                   <option value="" disabled>
-                    {f.placeholder ?? "Select"}
+                    {f.placeholder ?? "Elegí una opción"}
                   </option>
                   {f.options?.map((o) => (
                     <option key={o}>{o}</option>
@@ -821,7 +817,7 @@ export function DemoForm({
       ))}
       <div className="md:col-span-2">
         <button className="h-12 rounded-d bg-d-accent px-8 text-d-accent-fg transition-opacity hover:opacity-90">{submitLabel}</button>
-        {sent && <DemoNotice>Demo form — nothing was sent. In the template this form connects to {provider}.</DemoNotice>}
+        {sent && <DemoNotice>Formulario de demo: no se envió nada. En la plantilla, este formulario se conecta con {provider}.</DemoNotice>}
       </div>
     </form>
   );
@@ -837,12 +833,12 @@ export function FilterGallery({
   tags: string[];
   layout?: "grid" | "masonry";
 }) {
-  const [tag, setTag] = useState("All");
-  const list = items.filter((it) => tag === "All" || it.tag === tag);
+  const [tag, setTag] = useState("Todos");
+  const list = items.filter((it) => tag === "Todos" || it.tag === tag);
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        {["All", ...tags].map((t) => (
+        {["Todos", ...tags].map((t) => (
           <Pill key={t} active={t === tag} onClick={() => setTag(t)}>
             {t}
           </Pill>
@@ -872,17 +868,17 @@ export function RoutineToggle({ routines }: { routines: Record<"AM" | "PM", { st
   const [time, setTime] = useState<"AM" | "PM">("AM");
   return (
     <div>
-      <div className="inline-flex rounded-full border border-d-line p-1" role="group" aria-label="Routine">
+      <div className="inline-flex rounded-full border border-d-line p-1" role="group" aria-label="Rutina">
         {(["AM", "PM"] as const).map((t) => (
           <button key={t} type="button" aria-pressed={time === t} onClick={() => setTime(t)} className={cn("rounded-full px-6 py-2 text-sm", time === t && "bg-d-fg text-d-bg")}>
-            {t === "AM" ? "Morning" : "Evening"}
+            {t === "AM" ? "Mañana" : "Noche"}
           </button>
         ))}
       </div>
       <ol className="mt-8 grid gap-4 md:grid-cols-4">
         {routines[time].map((s, i) => (
           <li key={s.step} className="rounded-d border border-d-line p-6">
-            <span className="text-xs uppercase tracking-[0.16em] opacity-60">Step {i + 1}</span>
+            <span className="text-xs uppercase tracking-[0.16em] opacity-60">Paso {i + 1}</span>
             <p className="d-display mt-4 text-3xl">{s.step}</p>
             <p className="mt-3 font-medium">{s.product}</p>
             <p className="mt-1 text-sm opacity-70">{s.note}</p>
@@ -908,7 +904,7 @@ export function MiniQuiz({
       {current ? (
         <>
           <p className="text-xs uppercase tracking-[0.16em] opacity-60">
-            Question {answers.length + 1} of {questions.length}
+            Pregunta {answers.length + 1} de {questions.length}
           </p>
           <p className="d-display mt-4 text-3xl md:text-4xl">{current.q}</p>
           <div className="mt-8 grid gap-2 sm:grid-cols-2">
@@ -921,11 +917,11 @@ export function MiniQuiz({
         </>
       ) : (
         <>
-          <p className="text-xs uppercase tracking-[0.16em] opacity-60">Your match</p>
+          <p className="text-xs uppercase tracking-[0.16em] opacity-60">Te recomendamos</p>
           <p className="d-display mt-4 text-4xl">{result?.name}</p>
           <p className="mt-3 max-w-lg opacity-75">{result?.text}</p>
           <button type="button" onClick={() => setAnswers([])} className="mt-8 text-sm underline underline-offset-4">
-            Start again
+            Empezar de nuevo
           </button>
         </>
       )}

@@ -9,7 +9,7 @@ export function PosterFallback({ product, compact = false }: { product: Product;
   return (
     <div className="absolute inset-0 flex flex-col justify-between p-[6%]" style={{ background: a, color: b }}>
       <span className="eyebrow opacity-70">N.º {product.number}</span>
-      <span className={cn("serif-accent leading-[0.9]", compact ? "text-[clamp(1.5rem,5vw,2.5rem)]" : "text-[clamp(2.5rem,7vw,5.5rem)]")}>{product.name}</span>
+      <span className={cn("serif-accent leading-[0.9]", compact ? "text-[clamp(1.25rem,4vw,2rem)]" : "text-[clamp(2rem,6vw,4.5rem)]")}>{product.shortName}</span>
     </div>
   );
 }
@@ -39,12 +39,12 @@ export function ProductStage({
       {/* plinth */}
       <div className="absolute inset-x-[8%] bottom-[5%] h-[10%] rounded-[50%] bg-ink/[0.12] blur-2xl" aria-hidden />
       <div className="absolute left-[7%] top-[11%] w-[80%] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-1.5">
-        <BrowserFrame image={previews.desktop} alt={`${product.name} template — desktop preview`} sizes={large ? "(min-width: 1024px) 50vw, 90vw" : "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw"} priority={priority}>
+        <BrowserFrame image={previews.desktop} alt={`${product.name} — vista en computadora`} sizes={large ? "(min-width: 1024px) 50vw, 90vw" : "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 85vw"} priority={priority}>
           <PosterFallback product={product} />
         </BrowserFrame>
       </div>
       <div className="absolute bottom-[7%] right-[6%] w-[19%] transition-transform delay-75 duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-3">
-        <PhoneFrame image={previews.mobile} alt={`${product.name} template — mobile preview`} sizes="(min-width: 1024px) 8vw, 20vw">
+        <PhoneFrame image={previews.mobile} alt={`${product.name} — vista en celular`} sizes="(min-width: 1024px) 8vw, 20vw">
           <PosterFallback product={product} compact />
         </PhoneFrame>
       </div>

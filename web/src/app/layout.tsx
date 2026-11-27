@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   applicationName: site.name,
   openGraph: {
     type: "website",
+    locale: "es_AR",
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
@@ -35,7 +36,7 @@ const bootScript = `document.documentElement.classList.add('js');setTimeout(func
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html lang="es-AR" className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>

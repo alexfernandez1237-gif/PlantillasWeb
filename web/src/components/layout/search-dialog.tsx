@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { categoryById } from "@/data/categories";
 import { getFromPrice, products } from "@/data/products";
 import { matchesQuery } from "@/lib/catalog";
 import { cn, formatPrice } from "@/lib/format";
@@ -37,7 +36,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Search templates">
+    <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Buscar plantillas">
       <div className="absolute inset-0 bg-ink/35 backdrop-blur-sm" onClick={onClose} />
       <div className="relative w-full max-w-xl overflow-hidden rounded-2xl bg-paper shadow-2xl ring-1 ring-line">
         <form
@@ -45,7 +44,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           onSubmit={(e) => {
             e.preventDefault();
             const hit = results[active];
-            go(hit ? `/templates/${hit.slug}` : `/templates?q=${encodeURIComponent(q)}`);
+            go(hit ? `/plantillas/${hit.slug}` : `/plantillas?q=${encodeURIComponent(q)}`);
           }}
           className="flex items-center gap-3 border-b border-line px-5"
         >
@@ -65,8 +64,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                 setActive((a) => Math.max(a - 1, 0));
               }
             }}
-            placeholder="Search templates — try “restaurant” or “portfolio”"
-            aria-label="Search templates"
+            placeholder="Buscá por rubro: “restaurante”, “inmobiliaria”, “portfolio”…"
+            aria-label="Buscar plantillas"
             aria-controls="search-results"
             aria-activedescendant={results[active] ? `sr-${results[active].slug}` : undefined}
             className="h-14 flex-1 bg-transparent text-[16px] outline-none placeholder:text-stone"
@@ -79,7 +78,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
               <button
                 type="button"
                 onMouseEnter={() => setActive(i)}
-                onClick={() => go(`/templates/${p.slug}`)}
+                onClick={() => go(`/plantillas/${p.slug}`)}
                 className={cn("flex w-full items-center gap-4 rounded-xl px-3 py-3 text-left", i === active && "bg-ink/[0.05]")}
               >
                 <span className="grid size-10 shrink-0 place-items-center rounded-lg font-mono text-[11px]" style={{ background: p.swatch[0], color: p.swatch[1] }}>
@@ -88,21 +87,21 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium">{p.name}</span>
                   <span className="block truncate text-[13px] text-muted">
-                    {p.industry} · {categoryById[p.categories[0]!].name}
+                    {p.industry}
                   </span>
                 </span>
-                <span className="text-sm tabular-nums text-muted">{p.status === "coming-soon" ? "Soon" : formatPrice(getFromPrice(p.slug))}</span>
+                <span className="text-sm tabular-nums text-muted">{p.status === "coming-soon" ? "Pronto" : formatPrice(getFromPrice(p.slug))}</span>
               </button>
             </li>
           ))}
-          {results.length === 0 && <li className="px-4 py-8 text-center text-sm text-muted">No templates match “{q}”.</li>}
+          {results.length === 0 && <li className="px-4 py-8 text-center text-sm text-muted">No encontramos plantillas para “{q}”.</li>}
         </ul>
         <button
           type="button"
-          onClick={() => go(q ? `/templates?q=${encodeURIComponent(q)}` : "/templates")}
+          onClick={() => go(q ? `/plantillas?q=${encodeURIComponent(q)}` : "/plantillas")}
           className="flex w-full items-center justify-between border-t border-line px-5 py-3.5 text-sm text-muted hover:text-ink"
         >
-          {q ? `See all results for “${q}”` : "Browse the full catalog"}
+          {q ? `Ver todos los resultados para “${q}”` : "Ver el catálogo completo"}
           <IconArrowRight size={16} />
         </button>
       </div>

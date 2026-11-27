@@ -1,4 +1,4 @@
-export type CategoryId = "ecommerce" | "landing-pages" | "business" | "portfolios" | "professional-services";
+export type CategoryId = "tiendas-online" | "landing-pages" | "negocios" | "portfolios" | "servicios-profesionales";
 
 export interface Category {
   id: CategoryId;
@@ -10,44 +10,44 @@ export interface Category {
 
 export const categories: Category[] = [
   {
-    id: "ecommerce",
-    name: "Ecommerce",
-    title: "Ecommerce website templates",
-    description: "Storefronts built around real catalogs — drops, variants, routines and bundles.",
+    id: "tiendas-online",
+    name: "Tiendas online",
+    title: "Plantillas de tiendas online",
+    description: "Para marcas que venden productos: catálogo, variantes, lanzamientos y rutinas.",
     intro:
-      "Shopify themes designed for brands that sell on story as much as on product. Lookbooks, drop countdowns, ingredient panels and fast product pages — without an app for every section.",
+      "Tiendas pensadas para marcas que venden tanto por la historia como por el producto: lookbooks, lanzamientos con cuenta regresiva, fichas de ingredientes y páginas de producto rápidas.",
   },
   {
     id: "landing-pages",
     name: "Landing pages",
-    title: "Landing page templates",
-    description: "Single-purpose pages engineered to convert: launches, cohorts and waitlists.",
+    title: "Plantillas de landing pages",
+    description: "Una página, un objetivo: lanzamientos, cursos y listas de espera.",
     intro:
-      "One page, one job. Long-form sales pages and launch sites with the structure, copy framework and checkout blocks already in place, so you can focus on the offer.",
+      "Páginas de venta y de lanzamiento con la estructura, la guía de textos y los botones de pago ya resueltos, para que te enfoques en tu oferta.",
   },
   {
-    id: "business",
-    name: "Business",
-    title: "Website templates for local businesses",
-    description: "Restaurants, barbershops and gyms — with menus, bookings and schedules built in.",
+    id: "negocios",
+    name: "Negocios locales",
+    title: "Webs para negocios locales",
+    description: "Restaurantes, barberías y gimnasios, con menú, turnos y horarios incluidos.",
     intro:
-      "Local businesses need more than a pretty homepage. These templates ship with the operational pieces — menus with dietary tags, booking flows, class schedules — that owners can update themselves.",
+      "Un negocio local necesita más que una portada linda. Estas webs traen resuelto lo operativo —menú con etiquetas, turnos online, grilla de clases— y el dueño lo actualiza solo.",
   },
   {
     id: "portfolios",
     name: "Portfolios",
-    title: "Portfolio website templates",
-    description: "For designers, photographers and freelancers who are judged by their craft.",
+    title: "Plantillas de portfolio",
+    description: "Para diseñadores, fotógrafos y freelancers que viven de su trabajo.",
     intro:
-      "Case studies that read like stories, galleries that load fast, and an inquiry flow that qualifies leads. Built for people whose website is their first impression.",
+      "Casos que se leen como historias, galerías que cargan rápido y un formulario que filtra consultas. Para quienes tienen en su web la primera impresión.",
   },
   {
-    id: "professional-services",
-    name: "Professional services",
-    title: "Templates for agencies and professional firms",
-    description: "Agencies, studios, firms and real estate — sites that sell expertise.",
+    id: "servicios-profesionales",
+    name: "Servicios profesionales",
+    title: "Webs para agencias, estudios e inmobiliarias",
+    description: "Agencias, estudios jurídicos y contables, inmobiliarias: webs que venden confianza.",
     intro:
-      "Service businesses win on trust. These templates combine credentials, productized offers and qualifying contact flows into websites that turn visitors into briefs.",
+      "Los servicios se venden por confianza. Estas webs combinan credenciales, servicios claros y formularios de contacto que califican, para convertir visitas en clientes.",
   },
 ];
 

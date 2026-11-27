@@ -1,13 +1,13 @@
 import "server-only";
-import { polarProvider } from "./polar";
+import { mercadoPagoProvider } from "./mercadopago";
 import type { PaymentProvider } from "./types";
 
 /**
- * Active payment provider. To switch providers (e.g. Paddle), implement PaymentProvider
- * in a new file and return it here.
+ * Proveedor de pagos activo. Para cambiarlo, implementá PaymentProvider
+ * en un archivo nuevo y devolvelo acá.
  */
 export function getPaymentProvider(): PaymentProvider {
-  return polarProvider;
+  return mercadoPagoProvider;
 }
 
 export function paymentsEnabled(): boolean {

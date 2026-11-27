@@ -52,7 +52,7 @@ export function CartDrawer() {
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Shopping cart"
+        aria-label="Carrito de compras"
         className={cn(
           "absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col bg-paper shadow-2xl transition-transform duration-500 ease-[var(--ease-out-expo)]",
           isOpen ? "translate-x-0" : "translate-x-full",
@@ -60,9 +60,9 @@ export function CartDrawer() {
       >
         <div className="flex items-center justify-between border-b border-line px-6 py-5">
           <p className="font-medium">
-            Cart <span className="text-muted">({count})</span>
+            Carrito <span className="text-muted">({count})</span>
           </p>
-          <button ref={closeRef} type="button" onClick={close} className="grid size-9 place-items-center rounded-full hover:bg-ink/5" aria-label="Close cart">
+          <button ref={closeRef} type="button" onClick={close} className="grid size-9 place-items-center rounded-full hover:bg-ink/5" aria-label="Cerrar carrito">
             <IconClose />
           </button>
         </div>
@@ -71,10 +71,10 @@ export function CartDrawer() {
             <span className="grid size-14 place-items-center rounded-full bg-mist">
               <IconBag size={22} />
             </span>
-            <p className="text-lg font-medium">Your cart is empty</p>
-            <p className="text-sm text-muted">Browse the catalog and add a template to get started.</p>
-            <Link href="/templates" onClick={close} className={buttonClass("primary", "md")}>
-              Browse templates
+            <p className="text-lg font-medium">Tu carrito está vacío</p>
+            <p className="text-sm text-muted">Recorré el catálogo y sumá una plantilla para empezar.</p>
+            <Link href="/plantillas" onClick={close} className={buttonClass("primary", "md")}>
+              Ver plantillas
             </Link>
           </div>
         ) : (
@@ -86,18 +86,18 @@ export function CartDrawer() {
             </ul>
             <div className="border-t border-line px-6 py-6">
               <div className="flex items-baseline justify-between">
-                <span className="text-muted">Subtotal</span>
+                <span className="text-muted">Total</span>
                 <span className="text-xl font-medium tabular-nums">{formatPrice(total)}</span>
               </div>
               <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                Prices in USD. Sales tax / VAT is calculated at checkout by {site.merchantOfRecord}, our merchant of record.
+                Precios finales en pesos. Pagás con {site.paymentProvider}: tarjeta, cuotas o dinero en cuenta.
               </p>
               <div className="mt-5 grid gap-2">
                 <Link href="/checkout" onClick={close} className={buttonClass("primary", "lg", "w-full")}>
-                  Checkout
+                  Finalizar compra
                 </Link>
-                <Link href="/cart" onClick={close} className={buttonClass("secondary", "lg", "w-full")}>
-                  View cart
+                <Link href="/carrito" onClick={close} className={buttonClass("secondary", "lg", "w-full")}>
+                  Ver carrito
                 </Link>
               </div>
             </div>

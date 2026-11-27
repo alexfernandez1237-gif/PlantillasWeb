@@ -4,11 +4,11 @@ import { getFromPrice, products, type PlatformId, type Product } from "@/data/pr
 export type SortKey = "featured" | "popular" | "newest" | "price-asc" | "price-desc";
 
 export const sortOptions: { value: SortKey; label: string }[] = [
-  { value: "featured", label: "Featured" },
-  { value: "popular", label: "Most popular" },
-  { value: "newest", label: "Newest" },
-  { value: "price-asc", label: "Price: low to high" },
-  { value: "price-desc", label: "Price: high to low" },
+  { value: "featured", label: "Destacadas" },
+  { value: "popular", label: "Más elegidas" },
+  { value: "newest", label: "Más nuevas" },
+  { value: "price-asc", label: "Menor precio" },
+  { value: "price-desc", label: "Mayor precio" },
 ];
 
 export interface CatalogQuery {
@@ -31,6 +31,7 @@ export function matchesQuery(product: Product, q: string): boolean {
   const haystack = normalize(
     [
       product.name,
+      product.shortName,
       product.tagline,
       product.summary,
       product.industry,

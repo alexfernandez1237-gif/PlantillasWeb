@@ -1,30 +1,31 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  CENTRAL PRICE LIST (USD)
- *  Edit prices here only. The UI, the cart and the server-side
- *  checkout all read from this file — the browser never decides a price.
+ *  LISTA DE PRECIOS CENTRAL — PESOS ARGENTINOS (ARS), PRECIO FINAL
+ *  Los precios se editan solo acá. La interfaz, el carrito y el
+ *  checkout del servidor leen de este archivo: el navegador nunca
+ *  decide un precio.
  *
- *  License keys:
- *   - standard → 1 website (yours or one client's)
- *   - studio   → unlimited client websites for one studio (≤ 5 people)
- *   - store    → 1 Shopify store (themes)
- *  A product without a key does not offer that license.
+ *  Licencias:
+ *   - standard → 1 sitio web (propio o de un cliente)
+ *   - studio   → sitios ilimitados para clientes de un estudio (hasta 5 personas)
+ *   - store    → 1 tienda (temas de ecommerce)
+ *  Si un producto no tiene una clave, no ofrece esa licencia.
  * ─────────────────────────────────────────────────────────────
  */
 export const prices = {
-  norte: { standard: 99, studio: 249 },
-  sobremesa: { standard: 79, studio: 199 },
-  domus: { standard: 99, studio: 249 },
-  "folio-pro": { standard: 59, studio: 149 },
-  "folio-lite": { standard: 0 },
-  aperture: { standard: 69, studio: 169 },
-  fade: { standard: 69, studio: 169 },
-  rep: { standard: 69, studio: 169 },
-  cohort: { standard: 69, studio: 169 },
-  orbit: { standard: 59, studio: 149 },
-  counsel: { standard: 79, studio: 199 },
-  drop: { store: 179 },
-  ritual: { store: 179 },
+  "web-para-agencias": { standard: 129000, studio: 299000 },
+  "web-para-restaurantes": { standard: 99000, studio: 229000 },
+  "web-para-inmobiliarias": { standard: 139000, studio: 319000 },
+  "portfolio-profesional": { standard: 69000, studio: 159000 },
+  "portfolio-gratis": { standard: 0 },
+  "web-para-fotografos": { standard: 89000, studio: 199000 },
+  "web-para-barberias": { standard: 89000, studio: 199000 },
+  "web-para-gimnasios": { standard: 89000, studio: 199000 },
+  "landing-para-cursos": { standard: 89000, studio: 199000 },
+  "landing-para-lanzamientos": { standard: 69000, studio: 159000 },
+  "web-para-estudios-juridicos": { standard: 109000, studio: 249000 },
+  "tienda-de-ropa": { store: 189000 },
+  "tienda-de-cosmetica": { store: 189000 },
 } as const satisfies Record<string, Partial<Record<"standard" | "studio" | "store", number>>>;
 
 export type PricedSlug = keyof typeof prices;

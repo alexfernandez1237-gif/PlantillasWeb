@@ -9,15 +9,15 @@ export function LegalPage({ title, intro, children }: { title: string; intro: st
       <div className="grid gap-12 lg:grid-cols-12">
         <header className="lg:col-span-4">
           <div className="lg:sticky lg:top-24">
-            <Eyebrow dot>Legal</Eyebrow>
+            <Eyebrow dot>Legales</Eyebrow>
             <h1 className="mt-5 text-headline font-semibold">{title}</h1>
-            <p className="mt-6 text-[14px] text-muted">Last updated {formatDate(site.legalLastUpdated)}</p>
+            <p className="mt-6 text-[14px] text-muted">Última actualización: {formatDate(site.legalLastUpdated)}</p>
           </div>
         </header>
         <article className="lg:col-span-7 lg:col-start-6">
           {site.legalDraft && (
             <p className="mb-10 rounded-[16px] border border-dashed border-line-strong bg-paper-2 px-5 py-4 text-[14px] leading-relaxed text-muted">
-              Draft for the preview store. This document will be reviewed by legal counsel before launch and may change.
+              Borrador para la tienda en vista previa. Este documento será revisado por un abogado antes del lanzamiento y puede cambiar.
             </p>
           )}
           <p className="text-[18px] leading-relaxed">{intro}</p>

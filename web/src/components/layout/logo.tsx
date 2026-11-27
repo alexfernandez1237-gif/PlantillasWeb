@@ -13,7 +13,7 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("flex items-center gap-2.5 text-ink", className)} aria-label={`${site.name} — home`}>
+    <Link href="/" className={cn("flex items-center gap-2.5 text-ink", className)} aria-label={`${site.name} — inicio`}>
       <LogoMark />
       <span className="text-[19px] font-semibold tracking-[-0.04em]">{site.name}</span>
     </Link>
