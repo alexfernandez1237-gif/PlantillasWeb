@@ -3,13 +3,16 @@ import { z } from "zod";
 import { licenses, type LicenseId } from "@/data/licenses";
 import { getProduct } from "@/data/products";
 import { site } from "@/data/site";
+import { downloadLinks, formatBytes, linkDays } from "./downloads";
 import { emailConfigured, escapeHtml, sendEmail } from "./email";
 import { env } from "./env";
 
 /**
- * Digital delivery.
- * Private delivery assets (remix links, download URLs) are NEVER stored in the code base:
- * they come from the DELIVERY_ASSETS environment variable (JSON), read only on the server.
+ * Entrega digital. Cada plantilla se entrega de una de estas dos formas:
+ *  1. Links externos privados (remix de Framer, descargas en otro servidor) en la variable
+ *     DELIVERY_ASSETS (JSON), que solo lee el servidor. Nunca se guardan en el código.
+ *  2. Archivos alojados en la tienda (web/private/entregas, ver lib/downloads.ts), con links
+ *     firmados que vencen. Es como se entregan las plantillas de código (ej. Web para Restaurantes).
  */
 const assetSchema = z.record(
   z.string(),
@@ -33,9 +36,39 @@ export function loadDeliveryAssets(): DeliveryAssets | null {
   }
 }
 
+export interface DeliveryLink {
+  label: string;
+  url: string;
+  primary: boolean;
+}
+
+/** Links de entrega de una plantilla para un pedido, o null si no hay entrega configurada. */
+export function deliveryFor(slug: string, orderId: string): DeliveryLink[] | null {
+  const external = loadDeliveryAssets()?.[slug];
+  if (external && (external.remixUrl || external.downloadUrl)) {
+    const links: DeliveryLink[] = [
+      { label: external.remixUrl ? "Duplicar en Framer" : "Descargar los archivos", url: (external.remixUrl ?? external.downloadUrl)!, primary: true },
+    ];
+    if (external.guideUrl) links.push({ label: "Abrir la guía", url: external.guideUrl, primary: false });
+    return links;
+  }
+  const local = downloadLinks(orderId, slug);
+  if (local) {
+    return local.map((l, i) => ({ label: `${l.label}${l.bytes ? ` · ${formatBytes(l.bytes)}` : ""}`, url: l.url, primary: i === 0 }));
+  }
+  return null;
+}
+
+/** ¿Se pueden entregar todas estas plantillas? (sin email también se pueden descargar desde la página del pedido) */
+export function deliveryReadyFor(slugs: string[]): { ok: boolean; missing: string[] } {
+  const missing = slugs.filter((s) => !deliveryFor(s, "check"));
+  return { ok: missing.length === 0, missing };
+}
+
 export function fulfillmentReady(): { ok: boolean; missing: string[] } {
   const missing: string[] = [];
-  if (!loadDeliveryAssets()) missing.push("DELIVERY_ASSETS");
+  const anyDelivery = !!loadDeliveryAssets() || !!env.downloadSecret();
+  if (!anyDelivery) missing.push("DELIVERY_ASSETS o DOWNLOAD_SIGNING_SECRET");
   if (!emailConfigured()) missing.push("RESEND_API_KEY / EMAIL_FROM");
   return { ok: missing.length === 0, missing };
 }
@@ -47,25 +80,23 @@ export class FulfillmentError extends Error {}
 
 export async function deliverOrder(order: { id: string; email: string; items: { slug: string; license: string }[] }) {
   if (delivered.has(order.id)) return { status: "duplicate" as const };
-  const assets = loadDeliveryAssets();
-  if (!assets) throw new FulfillmentError("Falta configurar DELIVERY_ASSETS");
   if (!emailConfigured()) throw new FulfillmentError("Falta configurar el envío de emails");
 
   const rows = order.items.map(({ slug, license }) => {
     const product = getProduct(slug);
-    const asset = assets[slug];
-    if (!product || !asset) throw new FulfillmentError(`No hay archivo de entrega configurado para "${slug}"`);
-    const access = asset.remixUrl ?? asset.downloadUrl;
-    if (!access) throw new FulfillmentError(`La entrega de "${slug}" no tiene remixUrl ni downloadUrl`);
+    const links = deliveryFor(slug, order.id);
+    if (!product || !links) throw new FulfillmentError(`No hay archivo de entrega configurado para "${slug}"`);
     const lic = licenses[license as LicenseId]?.name ?? license;
-    return { name: product.name, license: lic, access, guide: asset.guideUrl, kind: asset.remixUrl ? "Duplicar en Framer" : "Descargar los archivos" };
+    return { name: product.name, license: lic, links };
   });
+  const expires = rows.some((r) => r.links.some((l) => l.url.includes("/api/descargas?")));
 
   const text = [
     `¡Gracias por tu compra en ${site.name}!`,
     `Pedido: ${order.id}`,
     "",
-    ...rows.flatMap((r) => [`${r.name} (licencia ${r.license})`, `${r.kind}: ${r.access}`, ...(r.guide ? [`Guía: ${r.guide}`] : []), ""]),
+    ...rows.flatMap((r) => [`${r.name} (licencia ${r.license})`, ...r.links.map((l) => `${l.label}: ${l.url}`), ""]),
+    ...(expires ? [`Los links de descarga vencen en ${linkDays()} días: guardá los archivos en tu computadora.`] : []),
     "Estos links son personales: no los compartas. Licencia de uso: " + `${site.url}/licencia`,
     `¿Necesitás ayuda? Respondé este email o escribinos a ${site.email}.`,
   ].join("\n");
@@ -78,11 +109,17 @@ export async function deliverOrder(order: { id: string; email: string; items: { 
       .map(
         (r) => `<div style="border:1px solid #e7e5df;border-radius:12px;padding:16px;margin:0 0 12px">
         <p style="margin:0;font-weight:600">${escapeHtml(r.name)} <span style="color:#5c5b63;font-weight:400">· licencia ${escapeHtml(r.license)}</span></p>
-        <p style="margin:12px 0 0"><a href="${escapeHtml(r.access)}" style="display:inline-block;background:#0e0e11;color:#f5f4f0;padding:10px 16px;border-radius:999px;text-decoration:none">${escapeHtml(r.kind)}</a>
-        ${r.guide ? ` <a href="${escapeHtml(r.guide)}" style="margin-left:8px;color:#0e0e11">Abrir la guía</a>` : ""}</p>
+        <p style="margin:12px 0 0">${r.links
+          .map((l) =>
+            l.primary
+              ? `<a href="${escapeHtml(l.url)}" style="display:inline-block;background:#0e0e11;color:#f5f4f0;padding:10px 16px;border-radius:999px;text-decoration:none;margin:0 8px 8px 0">${escapeHtml(l.label)}</a>`
+              : `<a href="${escapeHtml(l.url)}" style="display:inline-block;color:#0e0e11;margin:0 8px 8px 0">${escapeHtml(l.label)}</a>`,
+          )
+          .join("")}</p>
       </div>`,
       )
       .join("")}
+    ${expires ? `<p style="color:#5c5b63;font-size:13px;margin:16px 0 0">Los links de descarga vencen en ${linkDays()} días: guardá los archivos en tu computadora.</p>` : ""}
     <p style="color:#5c5b63;font-size:13px;margin:24px 0 0">Estos links son personales: no los compartas. <a href="${site.url}/licencia" style="color:#0e0e11">Licencia de uso</a> · ¿Dudas? Respondé este email.</p>
   </div>`;
 

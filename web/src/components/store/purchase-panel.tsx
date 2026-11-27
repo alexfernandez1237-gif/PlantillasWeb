@@ -16,7 +16,7 @@ export function PurchasePanel({
   status,
   options,
   demoHref,
-  platformName,
+  deliveryNote,
 }: {
   slug: string;
   name: string;
@@ -24,7 +24,8 @@ export function PurchasePanel({
   options: { license: LicenseId; price: number }[];
   /** URL de la demo en vivo (null si no tiene). */
   demoHref: string | null;
-  platformName: string;
+  /** Cómo se entrega (según la plataforma). */
+  deliveryNote: string;
 }) {
   const router = useRouter();
   const { add, has, ready, open } = useCart();
@@ -114,7 +115,7 @@ export function PurchasePanel({
       </div>
 
       <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-[13.5px] text-muted">
-        <li className="flex gap-3"><IconBolt size={16} className="mt-0.5 shrink-0 text-ink" /> Entrega inmediata por email ({platformName})</li>
+        <li className="flex gap-3"><IconBolt size={16} className="mt-0.5 shrink-0 text-ink" /> {deliveryNote}</li>
         <li className="flex gap-3"><IconShield size={16} className="mt-0.5 shrink-0 text-ink" /> Pago seguro con {site.paymentProvider}: tarjeta, cuotas o dinero en cuenta</li>
         <li className="flex gap-3"><IconRefresh size={16} className="mt-0.5 shrink-0 text-ink" /> Actualizaciones gratis · soporte {site.supportResponse}</li>
         <li className="flex gap-3"><IconCheck size={16} className="mt-0.5 shrink-0 text-ink" /> <span>Uso comercial — <Link href="/licencia" className="underline underline-offset-4 hover:text-ink">leé la licencia</Link></span></li>

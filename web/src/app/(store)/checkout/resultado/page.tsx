@@ -5,6 +5,8 @@ import { buttonClass } from "@/components/ui/button";
 import { licenses, type LicenseId } from "@/data/licenses";
 import { getProduct } from "@/data/products";
 import { site } from "@/data/site";
+import { deliveryFor, type DeliveryLink } from "@/lib/fulfillment";
+import { linkDays } from "@/lib/downloads";
 import { getPaymentProvider } from "@/lib/payments";
 import { decodeItems } from "@/lib/payments/types";
 
@@ -36,6 +38,11 @@ export default async function ResultadoPage({ searchParams }: { searchParams: Pr
     }
   }
 
+  // Con el pago aprobado (verificado con la API de Mercado Pago) se muestran las descargas acá mismo.
+  const deliveries: { slug: string; links: DeliveryLink[] | null }[] =
+    status === "approved" ? items.map((i) => ({ slug: i.slug, links: deliveryFor(i.slug, orderId ?? paymentId ?? "pedido") })) : [];
+  const hasHosted = deliveries.some((d) => d.links?.some((l) => l.url.includes("/api/descargas?")));
+
   return (
     <div className="container-x pt-20 md:pt-28">
       <div className="mx-auto max-w-2xl text-center">
@@ -48,14 +55,33 @@ export default async function ResultadoPage({ searchParams }: { searchParams: Pr
               Te estamos enviando los links de acceso{email ? ` a ${email}` : ""}. Suele tardar menos de un minuto. El comprobante de pago te llega de {site.paymentProvider}.
             </p>
             {items.length > 0 && (
-              <ul className="mx-auto mt-8 max-w-md divide-y divide-line rounded-2xl text-left ring-1 ring-line">
-                {items.map((i) => (
-                  <li key={i.slug} className="flex justify-between gap-4 px-5 py-3 text-[15px]">
-                    <span>{getProduct(i.slug)?.name ?? i.slug}</span>
-                    <span className="text-muted">Licencia {licenses[i.license as LicenseId]?.name ?? i.license}</span>
-                  </li>
-                ))}
+              <ul className="mx-auto mt-8 max-w-lg divide-y divide-line rounded-2xl text-left ring-1 ring-line">
+                {items.map((i) => {
+                  const links = deliveries.find((d) => d.slug === i.slug)?.links;
+                  return (
+                    <li key={i.slug} className="px-5 py-4 text-[15px]">
+                      <div className="flex justify-between gap-4">
+                        <span className="font-medium">{getProduct(i.slug)?.name ?? i.slug}</span>
+                        <span className="text-muted">Licencia {licenses[i.license as LicenseId]?.name ?? i.license}</span>
+                      </div>
+                      {links && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {links.map((l) => (
+                            <a key={l.url} href={l.url} className={buttonClass(l.primary ? "primary" : "secondary", "sm")} rel="nofollow">
+                              {l.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
+            )}
+            {hasHosted && (
+              <p className="mx-auto mt-4 max-w-lg text-[13px] text-muted">
+                Los links de descarga son personales y vencen en {linkDays()} días: guardá los archivos en tu computadora. También te los mandamos por email.
+              </p>
             )}
           </>
         ) : status === "pending" ? (

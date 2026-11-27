@@ -107,7 +107,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   status={product.status}
                   options={options}
                   demoHref={product.demoUrl ?? (hasDemo(product.slug) ? `/demo/${product.slug}` : null)}
-                  platformName={platform.name}
+                  deliveryNote={platform.delivery}
                 />
               </div>
             </div>

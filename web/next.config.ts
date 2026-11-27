@@ -37,6 +37,10 @@ const demoCsp = csp.replace("object-src 'none'", "object-src 'none'; frame-src h
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Los archivos de entrega (private/entregas) se incluyen en la función de descargas al desplegar.
+  outputFileTracingIncludes: {
+    "/api/descargas": ["./private/entregas/**/*"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

@@ -50,7 +50,8 @@
       "src": "/previews/web-para-restaurantes/mobile-12b32ecf.webp",
       "width": 780,
       "height": 1688,
-      "label": "Inicio — celular"
+      "label": "Inicio — celular",
+      "kind": "mobile"
     },
     "gallery": [
       {
@@ -75,7 +76,50 @@
         "src": "/previews/web-para-restaurantes/mobile-12b32ecf.webp",
         "width": 780,
         "height": 1688,
-        "label": "Inicio — celular"
+        "label": "Inicio — celular",
+        "kind": "mobile"
+      },
+      {
+        "src": "/previews/web-para-restaurantes/ref-09-2dcaa38e.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Carta interactiva",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/web-para-restaurantes/ref-10-61998451.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Reservas con horarios reales",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/web-para-restaurantes/ref-04-9d51691b.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Carta digital para QR",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/web-para-restaurantes/ref-08-ef3fde48.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Mockup en el teléfono",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/web-para-restaurantes/ref-07-ce044e80.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Mockup en tablet",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/web-para-restaurantes/ref-11-51f1d483.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Qué incluye",
+        "kind": "showcase"
       }
     ]
   },

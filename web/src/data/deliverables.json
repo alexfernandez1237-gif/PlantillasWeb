@@ -1,0 +1,22 @@
+{
+  "web-para-restaurantes": {
+    "version": "1.0.0",
+    "updatedAt": "2026-11-27",
+    "files": [
+      {
+        "id": "plantilla",
+        "label": "Descargar la plantilla (.zip)",
+        "file": "web-para-restaurantes/web-para-restaurantes-v1.0.0.zip",
+        "contentType": "application/zip",
+        "bytes": 11511142
+      },
+      {
+        "id": "guia",
+        "label": "Guía de personalización (PDF)",
+        "file": "web-para-restaurantes/Guia-de-personalizacion.pdf",
+        "contentType": "application/pdf",
+        "bytes": 233045
+      }
+    ]
+  }
+}

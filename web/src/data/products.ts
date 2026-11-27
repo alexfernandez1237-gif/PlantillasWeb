@@ -57,18 +57,21 @@ export interface Product {
   keywords: string[];
 }
 
-export const platforms: Record<PlatformId, { name: string; note: string }> = {
+export const platforms: Record<PlatformId, { name: string; note: string; delivery: string }> = {
   framer: {
     name: "Framer",
     note: "Se entrega como un link de Framer (remix): el proyecto completo se duplica en tu cuenta de Framer, sin instalar nada.",
+    delivery: "Entrega inmediata por email: link de Framer",
   },
   shopify: {
     name: "Shopify",
     note: "Se entrega como un tema de Shopify (Online Store 2.0) en un archivo .zip que instalás desde el panel de tu tienda.",
+    delivery: "Entrega inmediata por email: tema en .zip",
   },
   codigo: {
     name: "Código (Next.js)",
     note: "Se entrega como un proyecto de código (.zip) con guía paso a paso. Lo publicás en Vercel, Netlify, Cloudflare Pages o cualquier hosting, sin pagar una plataforma: el sitio es tuyo.",
+    delivery: "Descarga inmediata del .zip: en pantalla al pagar y por email",
   },
 };
 

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { site } from "@/data/site";
 import { cartSchema, priceCart } from "@/lib/cart";
-import { deliverOrder, FulfillmentError, fulfillmentReady } from "@/lib/fulfillment";
+import { deliverOrder, deliveryReadyFor, FulfillmentError, fulfillmentReady } from "@/lib/fulfillment";
 import { getPaymentProvider } from "@/lib/payments";
 import { newOrderId, PaymentsNotConfiguredError } from "@/lib/payments/types";
 import { clientIp, isSameOrigin, rateLimit } from "@/lib/rate-limit";
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   // Pedido 100% gratis: no pasa por Mercado Pago, se entrega por email.
   if (total === 0) {
     if (!email) return NextResponse.json({ error: "Ingresá tu email para recibir la plantilla." }, { status: 400 });
-    if (!fulfillmentReady().ok) {
+    if (!fulfillmentReady().ok || !deliveryReadyFor(lines.map((l) => l.slug)).ok) {
       return NextResponse.json(
         { code: "DELIVERY_NOT_CONFIGURED", error: "Las entregas automáticas todavía no están habilitadas. No se envió nada." },
         { status: 503 },
@@ -76,6 +76,16 @@ export async function POST(request: Request) {
         error: "Los pagos todavía no están habilitados. No se creó ningún pedido y no se cobró nada.",
         order: { lines, total, currency: site.currency },
       },
+      { status: 503 },
+    );
+  }
+
+  // Nunca cobrar algo que no se puede entregar.
+  const deliverable = deliveryReadyFor(lines.map((l) => l.slug));
+  if (!deliverable.ok) {
+    console.error("[checkout] sin entrega configurada para", deliverable.missing);
+    return NextResponse.json(
+      { code: "DELIVERY_NOT_CONFIGURED", error: "Esta plantilla todavía no tiene la entrega automática habilitada. No se creó ningún pedido y no se cobró nada." },
       { status: 503 },
     );
   }

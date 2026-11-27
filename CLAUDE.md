@@ -20,7 +20,14 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
    - **Plantillas de Shopify:** son temas Online Store 2.0 con una base de código propia.
 3. Mantené separados el proyecto **demo**, que lleva analítica, píxel y banner de compra, y el proyecto **master**, que se entrega al comprador.
    - En las plantillas de código, la demo se compila con `node scripts/build-demo.mjs`: le agrega el aviso de compra y la copia a `web/public/demos/<slug>/`.
-   - El master se empaqueta con `npm run package`.
+   - El master se empaqueta con `npm run package`. Ese comando también **publica la entrega en la tienda**:
+     - copia el .zip y la guía a `web/private/entregas/<slug>/`;
+     - actualiza `web/src/data/deliverables.json`.
+   - Después de un pago aprobado, la tienda entrega links firmados (`/api/descargas`) en pantalla y por email.
+   - Cada vez que cambie la plantilla:
+     1. Subí la versión en su `package.json` y en el `CHANGELOG`.
+     2. En la plantilla, corré `npm run package` y `node scripts/build-demo.mjs`.
+     3. En `web`, corré `npm run previews -- <slug>`.
 4. Usá solo recursos con licencia que permita redistribuirlos (§13.3 del plan):
    - Nada de Unsplash+.
    - Nada de componentes de terceros pagos.

@@ -5,6 +5,8 @@ export interface PreviewImage {
   width: number;
   height: number;
   label: string;
+  /** "showcase": imagen de referencia ya compuesta (mockup o detalle); se muestra sin marco de navegador. */
+  kind?: "capture" | "mobile" | "showcase";
 }
 
 export interface ProductPreviews {

@@ -108,10 +108,28 @@ for (const slug of targets) {
     await mob.close();
     gallery.push({ ...mobile, label: "Inicio — celular" });
 
+    // Imágenes de referencia de la plantilla (plantillas/<slug>/marketing/imagenes), si existen.
+    const refDir = path.resolve(root, "..", "plantillas", slug, "marketing", "imagenes");
+    const refs = [
+      ["09-detalle-carta.jpg", "Carta interactiva"],
+      ["10-detalle-reservas.jpg", "Reservas con horarios reales"],
+      ["04-carta-digital-qr.jpg", "Carta digital para QR"],
+      ["08-mockup-celular.jpg", "Mockup en el teléfono"],
+      ["07-mockup-tablet.jpg", "Mockup en tablet"],
+      ["11-que-incluye.jpg", "Qué incluye"],
+    ];
+    for (const [file, label] of refs) {
+      const src = path.join(refDir, file);
+      const buf = await readFile(src).catch(() => null);
+      if (!buf) continue;
+      const shot = await save(buf, slug, `ref-${file.slice(0, 2)}`, 1600);
+      gallery.push({ ...shot, label, kind: "showcase" });
+    }
+
     manifest[slug] = {
       desktop: { ...hero, label: "Inicio — computadora" },
-      mobile: { ...mobile, label: "Inicio — celular" },
-      gallery,
+      mobile: { ...mobile, label: "Inicio — celular", kind: "mobile" },
+      gallery: gallery.map((g) => (g.label === "Inicio — celular" ? { ...g, kind: "mobile" } : g)),
     };
     console.log("ok");
   } catch (err) {

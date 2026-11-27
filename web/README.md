@@ -112,9 +112,10 @@ Los precios actuales son **una propuesta inicial para validar**. No surgen de un
    - verifica el origen y aplica rate limit;
    - valida los datos con zod;
    - **recalcula los precios en el servidor**;
-   - rechaza productos inexistentes o "próximamente".
+   - rechaza productos inexistentes o "próximamente";
+   - **no crea el pago si alguna plantilla no tiene la entrega configurada** (responde `503 DELIVERY_NOT_CONFIGURED`): nunca se cobra algo que no se puede entregar.
 4. Crea una **preferencia de Mercado Pago**, con un ítem por plantilla y el número de pedido en `external_reference`, y redirige al pago. El comprador puede usar tarjeta, cuotas o dinero en cuenta.
-5. Mercado Pago lo devuelve a `/checkout/resultado`. Esa página **consulta el pago a la API** y solo muestra "aprobado" si Mercado Pago lo confirma.
+5. Mercado Pago lo devuelve a `/checkout/resultado`. Esa página **consulta el pago a la API** y solo muestra "aprobado" si Mercado Pago lo confirma. Con el pago aprobado, **muestra los botones de descarga en el momento**.
 6. Mercado Pago avisa por webhook a `/api/webhooks/mercadopago`. El webhook:
    - verifica la firma `x-signature` con el validador oficial del SDK;
    - vuelve a consultar el pago;
@@ -135,7 +136,9 @@ Sin credenciales, el checkout responde `503 PAYMENTS_NOT_CONFIGURED` y la interf
    - evento: **Pagos**
    - copiá la clave secreta en `MERCADOPAGO_WEBHOOK_SECRET`.
 5. **Email.** En Resend, verificá tu dominio y configurá `RESEND_API_KEY`, `EMAIL_FROM` y `CONTACT_INBOX`.
-6. **Entrega.** Cargá `DELIVERY_ASSETS` con el link de cada plantilla terminada.
+6. **Entrega.**
+   - Configurá `DOWNLOAD_SIGNING_SECRET` para las plantillas alojadas en la tienda. Web para Restaurantes ya tiene su .zip en `private/entregas/`.
+   - Cargá `DELIVERY_ASSETS` para las de Framer.
 7. **URL pública.** Configurá `NEXT_PUBLIC_SITE_URL` con el dominio final.
 8. **Prueba completa.** Desplegá y hacé una compra de prueba. Verificá que:
    - el pago se aprueba;
@@ -157,15 +160,55 @@ Sin credenciales, el checkout responde `503 PAYMENTS_NOT_CONFIGURED` y la interf
 
 ## 7. Entrega digital automática
 
+Cada plantilla se entrega de una de estas dos formas.
+
+### A. Archivos alojados en la tienda (plantillas de código)
+
+Es como se entrega **Web para Restaurantes**.
+
+- El .zip y la guía PDF viven en `private/entregas/<slug>/`. Esa carpeta está fuera de `public/`: no hay URL directa para bajarlos.
+- `src/data/deliverables.json` registra la versión y los archivos de cada plantilla.
+
+**Cuándo se generan los links.** Con el pago aprobado:
+
+- en el webhook, que los manda por email;
+- en `/checkout/resultado`, que los muestra en pantalla.
+
+**Cómo son los links.**
+
+- Apuntan a `/api/descargas?t=…`.
+- Están firmados con HMAC-SHA256 usando `DOWNLOAD_SIGNING_SECRET` y vencen a los `DOWNLOAD_LINK_DAYS` días (30 por defecto).
+- Un link adulterado o vencido devuelve 403, con un mensaje para pedir uno nuevo.
+
+**Publicar o actualizar la entrega de una plantilla:**
+
+```bash
+cd ../plantillas/web-para-restaurantes
+npm run package        # arma el .zip, lo copia a web/private/entregas/ y actualiza deliverables.json
+cd ../../web && npm run build
+```
+
+Al desplegar, `next.config.ts` (`outputFileTracingIncludes`) incluye esos archivos en la función de descargas.
+
+Activar las descargas:
+
+```bash
+DOWNLOAD_SIGNING_SECRET=<clave larga aleatoria>   # node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+### B. Links externos (Framer u otro servidor)
+
 Los links privados no están en el código. Viven en la variable `DELIVERY_ASSETS`, que solo lee el servidor:
 
 ```json
 {"web-para-inmobiliarias":{"remixUrl":"https://framer.com/projects/...","guideUrl":"https://.../guia.pdf"}}
 ```
 
-Las plantillas de Framer usan `remixUrl`. Las de código usan `downloadUrl`, que apunta al .zip que arma `npm run package` en la plantilla.
+Si una plantilla aparece en `DELIVERY_ASSETS`, esa entrega tiene prioridad sobre el archivo alojado.
 
-Cuando un pago se aprueba, el webhook envía un email con un bloque por plantilla: botón de acceso y guía.
+### Email
+
+Cuando un pago se aprueba, el webhook envía un email con un bloque por plantilla: botones de descarga o acceso, y la guía.
 
 Si falta configuración, responde 503 y Mercado Pago reintenta más tarde.
 
@@ -183,11 +226,11 @@ Si falta configuración, responde 503 y Mercado Pago reintenta más tarde.
 
 ```bash
 npm run build
-MERCADOPAGO_WEBHOOK_SECRET=test_secret npm start
-BASE_URL=http://localhost:3000 MERCADOPAGO_WEBHOOK_SECRET=test_secret npm run test:e2e
+MERCADOPAGO_WEBHOOK_SECRET=test_secret DOWNLOAD_SIGNING_SECRET=test_dl npm start
+BASE_URL=http://localhost:3000 MERCADOPAGO_WEBHOOK_SECRET=test_secret DOWNLOAD_SIGNING_SECRET=test_dl npm run test:e2e
 ```
 
-Son 31 verificaciones:
+Son 34 verificaciones:
 
 - navegación, buscador, filtros y orden;
 - carrito y precios en pesos;
@@ -195,7 +238,8 @@ Son 31 verificaciones:
 - página de resultado;
 - contacto y arrepentimiento;
 - firma del webhook de Mercado Pago;
-- demos y versión móvil.
+- descargas firmadas: un link válido baja el .zip, y uno adulterado o vencido se rechaza;
+- demos (incluida la demo real de NOIR) y versión móvil.
 
 ## 10. Despliegue
 

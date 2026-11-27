@@ -5,7 +5,7 @@
  *   npm run build && npm start            # en una terminal
  *   npm run test:e2e                      # en otra (BASE_URL por defecto: http://localhost:3000)
  *
- * Opcional: levantá el servidor con MERCADOPAGO_WEBHOOK_SECRET=test_secret (y pasá la misma variable
+ * Opcional: levantá el servidor con MERCADOPAGO_WEBHOOK_SECRET=test_secret y DOWNLOAD_SIGNING_SECRET=test_dl (y pasá las mismas variables
  * al test) para verificar también la firma de los webhooks.
  */
 import { createHmac } from "node:crypto";
@@ -15,6 +15,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const WEBHOOK_SECRET = process.env.MERCADOPAGO_WEBHOOK_SECRET;
+const DOWNLOAD_SECRET = process.env.DOWNLOAD_SIGNING_SECRET;
 
 let passed = 0;
 let failed = 0;
@@ -250,6 +251,36 @@ await check("Demo: los formularios aclaran que son de demostración", async () =
 });
 
 /* ───────── Móvil ───────── */
+// ── Entregas alojadas en la tienda (links firmados) ──
+const dlToken = (payload) => {
+  const data = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const mac = createHmac("sha256", DOWNLOAD_SECRET).update(data).digest("base64url");
+  return `${data}.${mac}`;
+};
+await check("Entrega: sin link firmado no se descarga nada", async () => {
+  const res = await page.request.get(BASE + "/api/descargas?t=abc.def");
+  assert([403, 503].includes(res.status()), `status ${res.status()}`);
+});
+if (DOWNLOAD_SECRET) {
+  await check("Entrega: un link firmado descarga el .zip de Web para Restaurantes", async () => {
+    const exp = Math.floor(Date.now() / 1000) + 3600;
+    const res = await page.request.get(BASE + "/api/descargas?t=" + dlToken({ o: "TEST", s: "web-para-restaurantes", f: "plantilla", e: exp }));
+    assert(res.status() === 200, `status ${res.status()}`);
+    assert(res.headers()["content-type"] === "application/zip", res.headers()["content-type"]);
+    assert(/attachment; filename="web-para-restaurantes-v[\d.]+\.zip"/.test(res.headers()["content-disposition"]), res.headers()["content-disposition"]);
+    const body = await res.body();
+    assert(body.length > 1_000_000 && body.subarray(0, 2).toString() === "PK", "no es un .zip válido");
+  });
+  await check("Entrega: los links adulterados o vencidos se rechazan", async () => {
+    const good = dlToken({ o: "TEST", s: "web-para-restaurantes", f: "plantilla", e: Math.floor(Date.now() / 1000) + 3600 });
+    const tampered = good.replace(/^./, (c) => (c === "e" ? "f" : "e"));
+    assert((await page.request.get(BASE + "/api/descargas?t=" + tampered)).status() === 403, "acepta un token adulterado");
+    const expired = dlToken({ o: "TEST", s: "web-para-restaurantes", f: "plantilla", e: Math.floor(Date.now() / 1000) - 10 });
+    const r = await page.request.get(BASE + "/api/descargas?t=" + expired);
+    assert(r.status() === 403 && /venció/.test(await r.text()), "acepta un link vencido");
+  });
+}
+
 const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 const m = await mobile.newPage();
 await check("Móvil: el menú abre y no hay scroll horizontal en páginas clave", async () => {
