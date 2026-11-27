@@ -27,8 +27,20 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
    - Kit de entrega al cliente.
    - Changelog.
 
+## Tienda online (`web/`)
+
+- Stack: Next.js 16 (App Router) + Tailwind v4 + TypeScript. Ver `web/README.md`.
+- **Antes de usar APIs de Next, leé `web/AGENTS.md`**, que apunta a la documentación de la versión instalada. Next 16 tiene cambios incompatibles con versiones anteriores.
+- Los precios se editan solo en `web/src/data/prices.ts`. El catálogo está en `web/src/data/products.ts`.
+- Para agregar una demo:
+  1. Creá `web/src/components/demo/templates/<slug>.tsx`.
+  2. Registrala en `registry.ts`.
+  3. Corré `npm run previews -- <slug>` para generar las capturas.
+- No simules pagos ni confirmaciones de compra. El checkout usa Polar mediante `web/src/lib/payments/`.
+- Antes de commitear, corré `npm run build` y `npm run test:e2e` (con el servidor levantado).
+
 ## Decisiones vigentes
 
 - Cobro con **Polar** como merchant of record. Paddle y Gumroad quedan como respaldo. **Lemon Squeezy no**: cierra el 31/03/2027.
-- La tienda propia se hace en Framer.
+- La tienda propia es un desarrollo propio en `web/` (Next.js), que reemplaza a la opción "tienda en Framer" del plan. Las plantillas que se venden se construyen en Framer, y en Shopify para la fase 3.
 - Los temas de Shopify dependen de llegar a USD 1.500 de facturación por mes en el mes 8.

@@ -1,0 +1,127 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { licenses, type LicenseId } from "@/data/licenses";
+import { site } from "@/data/site";
+import { cn, formatPrice } from "@/lib/format";
+import { buttonClass } from "../ui/button";
+import { IconArrowUpRight, IconBolt, IconCheck, IconRefresh, IconShield } from "../ui/icons";
+import { useCart } from "./cart-context";
+
+export function PurchasePanel({
+  slug,
+  name,
+  status,
+  options,
+  hasDemo,
+  platformName,
+}: {
+  slug: string;
+  name: string;
+  status: "available" | "coming-soon";
+  options: { license: LicenseId; price: number }[];
+  hasDemo: boolean;
+  platformName: string;
+}) {
+  const router = useRouter();
+  const { add, has, ready } = useCart();
+  const inCart = ready ? has(slug) : undefined;
+  const [license, setLicense] = useState<LicenseId>(inCart?.license ?? options[0]!.license);
+  const selected = options.find((o) => o.license === license) ?? options[0]!;
+  const comingSoon = status === "coming-soon";
+  const isUpdate = inCart && inCart.license !== license;
+
+  return (
+    <div>
+      {options.length > 1 ? (
+        <fieldset>
+          <legend className="eyebrow text-muted">Choose a license</legend>
+          <div className="mt-3 grid gap-2">
+            {options.map((o) => {
+              const info = licenses[o.license];
+              const active = o.license === license;
+              return (
+                <label
+                  key={o.license}
+                  className={cn(
+                    "flex cursor-pointer items-start gap-4 rounded-2xl border p-4 transition-colors",
+                    active ? "border-ink bg-white shadow-sm" : "border-line-strong hover:border-ink/40",
+                  )}
+                >
+                  <input type="radio" name="license" value={o.license} checked={active} onChange={() => setLicense(o.license)} className="sr-only" />
+                  <span className={cn("mt-1 grid size-4 shrink-0 place-items-center rounded-full border", active ? "border-ink" : "border-line-strong")} aria-hidden>
+                    {active && <span className="size-2 rounded-full bg-ink" />}
+                  </span>
+                  <span className="flex-1">
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="font-medium">{info.name}</span>
+                      <span className="text-lg font-medium tabular-nums">{formatPrice(o.price)}</span>
+                    </span>
+                    <span className="mt-1 block text-[13.5px] leading-snug text-muted">{info.description}</span>
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+      ) : (
+        <div className="flex items-baseline justify-between border-y border-line py-5">
+          <span className="text-muted">{licenses[selected.license].name} license · {licenses[selected.license].short}</span>
+          <span className="text-3xl font-semibold tracking-[-0.03em] tabular-nums">{comingSoon ? "—" : formatPrice(selected.price)}</span>
+        </div>
+      )}
+
+      <div className="mt-5 grid gap-2">
+        {comingSoon ? (
+          <>
+            <button type="button" disabled className={buttonClass("primary", "lg", "w-full")}>
+              Coming soon
+            </button>
+            <Link href={`/contact?topic=waitlist&product=${encodeURIComponent(name)}`} className={buttonClass("secondary", "lg", "w-full")}>
+              Notify me at release
+            </Link>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={() => add({ slug, license })}
+              className={buttonClass("primary", "lg", "w-full")}
+            >
+              {inCart && !isUpdate ? "In your cart — view" : isUpdate ? "Switch license in cart" : selected.price === 0 ? "Add to cart — free" : `Add to cart — ${formatPrice(selected.price)}`}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                add({ slug, license }, { openDrawer: false });
+                router.push("/checkout");
+              }}
+              className={buttonClass("secondary", "lg", "w-full")}
+            >
+              Buy now
+            </button>
+          </>
+        )}
+        {hasDemo && (
+          <a href={`/demo/${slug}`} target="_blank" rel="noopener" className={buttonClass("ghost", "lg", "w-full")}>
+            Open live demo <IconArrowUpRight size={16} />
+          </a>
+        )}
+      </div>
+
+      <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-[13.5px] text-muted">
+        <li className="flex gap-3"><IconBolt size={16} className="mt-0.5 shrink-0 text-ink" /> Instant delivery for {platformName} after payment</li>
+        <li className="flex gap-3"><IconShield size={16} className="mt-0.5 shrink-0 text-ink" /> Secure checkout by {site.merchantOfRecord} — sales tax / VAT handled</li>
+        <li className="flex gap-3"><IconRefresh size={16} className="mt-0.5 shrink-0 text-ink" /> Free updates · support {site.supportResponse}</li>
+        <li className="flex gap-3"><IconCheck size={16} className="mt-0.5 shrink-0 text-ink" /> <span>Commercial use — <Link href="/license" className="underline underline-offset-4 hover:text-ink">read the license</Link></span></li>
+      </ul>
+      {site.previewMode && (
+        <p className="mt-5 rounded-xl bg-ink/[0.04] px-4 py-3 text-[12.5px] leading-relaxed text-muted">
+          Preview store: you can add templates to the cart and review checkout. Payments are not connected yet.
+        </p>
+      )}
+    </div>
+  );
+}

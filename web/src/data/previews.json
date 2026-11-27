@@ -1,0 +1,522 @@
+{
+  "norte": {
+    "desktop": {
+      "src": "/previews/norte/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/norte/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/norte/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/norte/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/norte/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/norte/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "sobremesa": {
+    "desktop": {
+      "src": "/previews/sobremesa/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/sobremesa/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/sobremesa/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/sobremesa/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/sobremesa/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/sobremesa/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "domus": {
+    "desktop": {
+      "src": "/previews/domus/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/domus/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/domus/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/domus/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/domus/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/domus/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "folio-pro": {
+    "desktop": {
+      "src": "/previews/folio-pro/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/folio-pro/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/folio-pro/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/folio-pro/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/folio-pro/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/folio-pro/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "folio-lite": {
+    "desktop": {
+      "src": "/previews/folio-lite/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/folio-lite/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/folio-lite/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/folio-lite/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/folio-lite/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/folio-lite/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "aperture": {
+    "desktop": {
+      "src": "/previews/aperture/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/aperture/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/aperture/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/aperture/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/aperture/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/aperture/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "fade": {
+    "desktop": {
+      "src": "/previews/fade/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/fade/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/fade/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/fade/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/fade/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/fade/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "rep": {
+    "desktop": {
+      "src": "/previews/rep/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/rep/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/rep/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/rep/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/rep/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/rep/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "cohort": {
+    "desktop": {
+      "src": "/previews/cohort/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/cohort/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/cohort/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/cohort/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/cohort/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/cohort/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "orbit": {
+    "desktop": {
+      "src": "/previews/orbit/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/orbit/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/orbit/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/orbit/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/orbit/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/orbit/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "counsel": {
+    "desktop": {
+      "src": "/previews/counsel/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/counsel/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/counsel/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/counsel/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/counsel/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/counsel/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "drop": {
+    "desktop": {
+      "src": "/previews/drop/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/drop/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/drop/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/drop/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/drop/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/drop/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  },
+  "ritual": {
+    "desktop": {
+      "src": "/previews/ritual/desktop.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Home — desktop"
+    },
+    "mobile": {
+      "src": "/previews/ritual/mobile.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Home — mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/ritual/desktop.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Home — desktop"
+      },
+      {
+        "src": "/previews/ritual/section-1.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (1)"
+      },
+      {
+        "src": "/previews/ritual/section-2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Sections — desktop (2)"
+      },
+      {
+        "src": "/previews/ritual/mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Home — mobile"
+      }
+    ]
+  }
+}

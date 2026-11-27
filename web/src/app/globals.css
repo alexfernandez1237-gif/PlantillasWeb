@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* ────────────────────────────────────────────────────────────
+   Plinto design tokens
+   ──────────────────────────────────────────────────────────── */
+@theme {
+  --color-paper: #f5f4f0;
+  --color-paper-2: #efede7;
+  --color-mist: #e7e5df;
+  --color-ink: #0e0e11;
+  --color-graphite: #2b2b31;
+  --color-muted: #5c5b63;
+  --color-stone: #8b8a92;
+  --color-line: rgb(14 14 17 / 0.1);
+  --color-line-strong: rgb(14 14 17 / 0.18);
+  --color-vermilion: #ff4d1c;
+  --color-vermilion-deep: #d93a0d;
+  --color-lime: #c9f24e;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --text-display: clamp(3rem, 1.6rem + 6.2vw, 8.25rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.045em;
+
+  --text-headline: clamp(2.25rem, 1.5rem + 3.2vw, 4.75rem);
+  --text-headline--line-height: 0.98;
+  --text-headline--letter-spacing: -0.04em;
+
+  --text-title: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.03em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-float: float 9s var(--ease-in-out-soft) infinite;
+  --animate-float-delayed: float 9s var(--ease-in-out-soft) -4.5s infinite;
+  --animate-marquee: marquee 42s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* Demo-theme bridge: demos set --d-* variables, utilities read them */
+@theme inline {
+  --color-d-bg: var(--d-bg);
+  --color-d-fg: var(--d-fg);
+  --color-d-muted: var(--d-muted);
+  --color-d-surface: var(--d-surface);
+  --color-d-line: var(--d-line);
+  --color-d-accent: var(--d-accent);
+  --color-d-accent-fg: var(--d-accent-fg);
+  --font-d-display: var(--d-display);
+  --font-d-body: var(--d-body);
+  --radius-d: var(--d-radius);
+}
+
+/* ────────────────────────────────────────────────────────────
+   Base
+   ──────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  button, [role="button"], summary, label[for] {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+}
+
+/* ────────────────────────────────────────────────────────────
+   Components & utilities
+   ──────────────────────────────────────────────────────────── */
+@utility container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 1.5rem; }
+  @media (width >= 64rem) { padding-inline: 2.5rem; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+@utility serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+/* Subtle film grain used on hero stages and art */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* Scroll reveal (progressive enhancement; see components/ui/reveal.tsx) */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.js .reveal {
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Accordion animation for <details> */
+details[data-accordion] > .accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out-expo);
+}
+details[data-accordion][open] > .accordion-body {
+  grid-template-rows: 1fr;
+}
+details[data-accordion] > .accordion-body > div {
+  overflow: hidden;
+}
+details[data-accordion] .accordion-icon {
+  transition: transform 0.45s var(--ease-out-expo);
+}
+details[data-accordion][open] .accordion-icon {
+  transform: rotate(45deg);
+}
+
+/* Hide scrollbar for horizontal rails */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Demo display typography (driven by each template's theme) */
+.d-display {
+  font-family: var(--d-display);
+  font-weight: var(--d-dw, 600);
+  text-transform: var(--d-dt, none);
+  letter-spacing: var(--d-dls, -0.03em);
+  line-height: var(--d-dlh, 0.95);
+}
