@@ -15,14 +15,15 @@ export function PurchasePanel({
   name,
   status,
   options,
-  hasDemo,
+  demoHref,
   platformName,
 }: {
   slug: string;
   name: string;
   status: "available" | "coming-soon";
   options: { license: LicenseId; price: number }[];
-  hasDemo: boolean;
+  /** URL de la demo en vivo (null si no tiene). */
+  demoHref: string | null;
   platformName: string;
 }) {
   const router = useRouter();
@@ -105,8 +106,8 @@ export function PurchasePanel({
             </button>
           </>
         )}
-        {hasDemo && (
-          <a href={`/demo/${slug}`} target="_blank" rel="noopener" className={buttonClass("ghost", "lg", "w-full")}>
+        {demoHref && (
+          <a href={demoHref} target="_blank" rel="noopener" className={buttonClass("ghost", "lg", "w-full")}>
             Ver demo en vivo <IconArrowUpRight size={16} />
           </a>
         )}

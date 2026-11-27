@@ -222,13 +222,18 @@ if (WEBHOOK_SECRET) {
 }
 
 /* ───────── Demos ───────── */
-await check("Demo restaurante: el filtro por dieta funciona", async () => {
-  await page.goto(BASE + "/demo/web-para-restaurantes");
-  const items = page.locator("#menu [role=tabpanel] > li");
-  const before = await items.count();
-  await page.locator("#menu").getByRole("button", { name: "Vegano" }).click();
-  const after = await items.count();
-  assert(after < before && after > 0, `antes ${before}, después ${after}`);
+await check("Demo restaurante (NOIR): carga dentro de la tienda, con su carta y el aviso de compra", async () => {
+  const res = await page.goto(BASE + "/demos/web-para-restaurantes/", { waitUntil: "networkidle" });
+  assert(res.ok(), `status ${res.status()}`);
+  assert(/NOIR/.test(await page.locator("h1").innerText()), "sin el h1 de NOIR");
+  await page.getByRole("tab", { name: /Postres/ }).click();
+  await page.locator("#menu-panel").getByText("Volcán de chocolate 70%").waitFor();
+  const badge = await page.getByRole("link", { name: "Ver plantilla" }).getAttribute("href");
+  assert(badge === "/plantillas/web-para-restaurantes", `aviso: ${badge}`);
+  const en = await page.goto(BASE + "/demos/web-para-restaurantes/en/", { waitUntil: "networkidle" });
+  assert(en.ok() && (await page.locator("html").getAttribute("lang")) === "en-US", "versión en inglés");
+  const old = await page.goto(BASE + "/demo/web-para-restaurantes");
+  assert(old.url().includes("/demos/web-para-restaurantes"), "el link viejo no redirige");
 });
 await check("Demo inmobiliaria: los filtros funcionan", async () => {
   await page.goto(BASE + "/demo/web-para-inmobiliarias");

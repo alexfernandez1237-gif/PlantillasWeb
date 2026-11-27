@@ -16,7 +16,7 @@ Tienda online de plantillas web profesionales para el **mercado argentino**: cat
 | Email | **Resend**, para entregas, contacto y arrepentimiento |
 | Validación | **zod** en todas las APIs |
 | Tipografías | Geist, Geist Mono e Instrument Serif para la tienda; 12 fuentes OFL para las demos. Todas locales. |
-| Imágenes | Arte SVG original y capturas de las demos generadas con Playwright. Sin fotos de stock. |
+| Imágenes | Arte SVG original y capturas de las demos generadas con Playwright. La demo de Web para Restaurantes usa fotos de Unsplash con licencia estándar, registradas en `plantillas/web-para-restaurantes/LICENCIAS-DE-TERCEROS.md`. |
 
 Casi todo se prerenderiza como estático (50 páginas). Las partes dinámicas son:
 
@@ -51,7 +51,8 @@ npm start
 | `/plantillas` | Catálogo con filtros por rubro y plataforma, búsqueda y orden. Los filtros quedan en la URL (`?rubro=negocios&orden=price-asc`). |
 | `/plantillas/web-para-inmobiliarias` | Ficha de producto (hay una por plantilla) |
 | `/categorias/tiendas-online`, `landing-pages`, `negocios`, `portfolios`, `servicios-profesionales` | Páginas de rubro |
-| `/demo/web-para-restaurantes` | Demo funcional de cada plantilla |
+| `/demos/web-para-restaurantes/` | Demo real de **Web para Restaurantes**: el sitio compilado de `plantillas/web-para-restaurantes`, con el aviso "Ver plantilla". |
+| `/demo/web-para-agencias` y las demás | Demos maqueta del resto del catálogo |
 | `/carrito`, `/checkout`, `/checkout/resultado` | Compra |
 | `/nosotros`, `/contacto`, `/preguntas-frecuentes` | Institucionales |
 | `/licencia`, `/reembolsos`, `/arrepentimiento`, `/privacidad`, `/terminos` | Legales |
@@ -84,9 +85,14 @@ web/src/
    "web-para-veterinarias": { standard: 89000, studio: 199000 },
    ```
 2. **Ficha.** En `src/data/products.ts`, agregá el producto con el mismo `slug`. Incluye nombre ("Web para Veterinarias"), textos, rubro, páginas, funcionalidades, compatibilidad, qué incluye, preguntas frecuentes y changelog.
-3. **Demo.**
-   - Creá `src/components/demo/templates/web-para-veterinarias.tsx`, que exporte un `theme` y un `Page`.
-   - Registrala en `src/components/demo/registry.ts`.
+3. **Demo.** Hay dos opciones:
+   - **Maqueta:**
+     1. Creá `src/components/demo/templates/web-para-veterinarias.tsx`, que exporte un `theme` y un `Page`.
+     2. Registrala en `src/components/demo/registry.ts`.
+   - **Plantilla de código** (como `plantillas/web-para-restaurantes`):
+     1. Compilá su demo en `public/demos/<slug>/` (`node scripts/build-demo.mjs` dentro de la plantilla).
+     2. Poné `demoUrl: "/demos/<slug>/"` en el producto.
+     3. Las rutas `/demos/*` ya tienen las reescrituras y los permisos de seguridad necesarios en `next.config.ts`.
 4. **Capturas.** Con la tienda corriendo:
    ```bash
    PREVIEW_BASE_URL=http://localhost:3000 npm run previews -- web-para-veterinarias
@@ -156,6 +162,8 @@ Los links privados no están en el código. Viven en la variable `DELIVERY_ASSET
 ```json
 {"web-para-inmobiliarias":{"remixUrl":"https://framer.com/projects/...","guideUrl":"https://.../guia.pdf"}}
 ```
+
+Las plantillas de Framer usan `remixUrl`. Las de código usan `downloadUrl`, que apunta al .zip que arma `npm run package` en la plantilla.
 
 Cuando un pago se aprueba, el webhook envía un email con un bloque por plantilla: botón de acceso y guía.
 

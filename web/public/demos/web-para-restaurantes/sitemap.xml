@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://plinto.com.ar/demos/web-para-restaurantes/</loc>
+<xhtml:link rel="alternate" hreflang="es-AR" href="https://plinto.com.ar/demos/web-para-restaurantes/" />
+<xhtml:link rel="alternate" hreflang="en-US" href="https://plinto.com.ar/demos/web-para-restaurantes/en/" />
+<changefreq>monthly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://plinto.com.ar/demos/web-para-restaurantes/en/</loc>
+<xhtml:link rel="alternate" hreflang="es-AR" href="https://plinto.com.ar/demos/web-para-restaurantes/" />
+<xhtml:link rel="alternate" hreflang="en-US" href="https://plinto.com.ar/demos/web-para-restaurantes/en/" />
+<changefreq>monthly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://plinto.com.ar/demos/web-para-restaurantes/menu/</loc>
+<xhtml:link rel="alternate" hreflang="es-AR" href="https://plinto.com.ar/demos/web-para-restaurantes/menu/" />
+<xhtml:link rel="alternate" hreflang="en-US" href="https://plinto.com.ar/demos/web-para-restaurantes/en/menu/" />
+<changefreq>weekly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://plinto.com.ar/demos/web-para-restaurantes/en/menu/</loc>
+<xhtml:link rel="alternate" hreflang="es-AR" href="https://plinto.com.ar/demos/web-para-restaurantes/menu/" />
+<xhtml:link rel="alternate" hreflang="en-US" href="https://plinto.com.ar/demos/web-para-restaurantes/en/menu/" />
+<changefreq>weekly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://plinto.com.ar/demos/web-para-restaurantes/privacy/</loc>
+<xhtml:link rel="alternate" hreflang="es-AR" href="https://plinto.com.ar/demos/web-para-restaurantes/privacy/" />
+<xhtml:link rel="alternate" hreflang="en-US" href="https://plinto.com.ar/demos/web-para-restaurantes/en/privacy/" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://plinto.com.ar/demos/web-para-restaurantes/en/privacy/</loc>
+<xhtml:link rel="alternate" hreflang="es-AR" href="https://plinto.com.ar/demos/web-para-restaurantes/privacy/" />
+<xhtml:link rel="alternate" hreflang="en-US" href="https://plinto.com.ar/demos/web-para-restaurantes/en/privacy/" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+</urlset>

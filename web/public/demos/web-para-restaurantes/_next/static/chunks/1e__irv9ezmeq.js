@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,44026,t=>{"use strict";var n=t.i(43476),i=t.i(8164);t.s(["PrintButton",0,function({label:t}){return(0,n.jsxs)("button",{type:"button",onClick:()=>window.print(),className:"btn btn-accent",children:[(0,n.jsx)(i.x,{size:16}),(0,n.jsx)("span",{children:t})]})}])}]);

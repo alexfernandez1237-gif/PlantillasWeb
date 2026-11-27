@@ -15,7 +15,7 @@ import { prices, type PricedSlug } from "./prices";
  * ─────────────────────────────────────────────────────────────
  */
 
-export type PlatformId = "framer" | "shopify";
+export type PlatformId = "framer" | "shopify" | "codigo";
 export type ProductTag = "new" | "featured" | "free";
 export type ProductStatus = "available" | "coming-soon";
 
@@ -49,6 +49,11 @@ export interface Product {
   changelog: { version: string; date: string; notes: string }[];
   /** Dos tonos para los pósters de respaldo y fondos de tarjeta. */
   swatch: [string, string];
+  /**
+   * URL de la demo cuando es un sitio aparte (plantillas de código, compiladas en public/demos/<slug>).
+   * Si no está, se usa la demo del registro (/demo/<slug>).
+   */
+  demoUrl?: string;
   keywords: string[];
 }
 
@@ -60,6 +65,10 @@ export const platforms: Record<PlatformId, { name: string; note: string }> = {
   shopify: {
     name: "Shopify",
     note: "Se entrega como un tema de Shopify (Online Store 2.0) en un archivo .zip que instalás desde el panel de tu tienda.",
+  },
+  codigo: {
+    name: "Código (Next.js)",
+    note: "Se entrega como un proyecto de código (.zip) con guía paso a paso. Lo publicás en Vercel, Netlify, Cloudflare Pages o cualquier hosting, sin pagar una plataforma: el sitio es tuyo.",
   },
 };
 
@@ -79,6 +88,46 @@ const shopifyCompatibility = (extra: { label: string; value: string }[] = []) =>
   { label: "Diseño adaptable", value: "Computadora, tablet y celular" },
   ...extra,
   { label: "¿Hace falta programar?", value: "No para configurarla; Liquid para cambios profundos" },
+];
+
+const codeCompatibility = (extra: { label: string; value: string }[] = []) => [
+  { label: "Tecnología", value: "Next.js 16 (exportación estática), Tailwind CSS 4, TypeScript" },
+  { label: "Para publicar", value: "Cualquier hosting estático: Vercel, Netlify o Cloudflare Pages (tienen planes gratuitos) o un hosting con cPanel" },
+  { label: "Edición", value: "Un archivo de configuración con marca, colores, textos, carta, precios y horarios" },
+  { label: "Diseño adaptable", value: "Celular, tablet, computadora y monitores grandes" },
+  { label: "Idioma", value: "Español e inglés incluidos (también funciona con un solo idioma)" },
+  ...extra,
+  { label: "¿Hace falta programar?", value: "No para personalizarla: se edita un archivo de texto. Para publicarla hay que seguir 3 pasos de la guía" },
+];
+
+const codeIncludes = [
+  "Proyecto completo (.zip) con el código fuente y las fotos de la demo",
+  "Un solo archivo de configuración: marca, colores, fotos, horarios, carta, precios y textos",
+  "Guía de personalización (Markdown + PDF) y guía de publicación paso a paso",
+  "Kit de entrega para tu cliente (Markdown + PDF)",
+  "Carta digital para QR, versión imprimible y hoja de tarjetas QR",
+  "38 pruebas automáticas de punta a punta",
+  "Actualizaciones gratis de por vida",
+  "Soporte por email en menos de 48 horas hábiles",
+];
+
+const codeFaqs = [
+  {
+    q: "¿Necesito pagar una plataforma?",
+    a: "No. El sitio se compila en archivos estáticos que podés publicar gratis en Vercel, Netlify o Cloudflare Pages, o en el hosting que ya tengas. Solo pagás tu dominio.",
+  },
+  {
+    q: "¿Cómo recibo la plantilla?",
+    a: "Después del pago te llega por email el link para descargar el proyecto (.zip), con la guía en PDF.",
+  },
+  {
+    q: "¿Necesito saber programar?",
+    a: "Para cambiar textos, carta, precios, horarios y fotos, no: se edita un archivo con instrucciones en castellano. Para publicar seguís 3 pasos de la guía (instalar Node.js, compilar y subir la carpeta).",
+  },
+  {
+    q: "¿La puedo usar para un cliente?",
+    a: "Sí. La licencia Estándar cubre un sitio, propio o de un cliente. Si hacés webs para varios clientes, te conviene la licencia Estudio.",
+  },
 ];
 
 const framerIncludes = [
@@ -173,41 +222,46 @@ export const products: Product[] = [
     number: "02",
     name: "Web para Restaurantes",
     shortName: "Restaurantes",
-    tagline: "La web de restaurante que el dueño actualiza en dos minutos.",
-    summary: "Para restaurantes, bares y cafés: carta en el CMS con etiquetas, reservas, horarios y eventos.",
+    tagline: "Una experiencia más allá del sabor, también en tu web.",
+    summary: "Para restaurantes de autor, bares y bistrós: carta interactiva, reservas con horarios reales y carta QR para las mesas.",
     description: [
-      "Convierte la parte que más se edita de la web de un restaurante —la carta— en un CMS que el dueño actualiza desde el celular. Categorías, precios, etiquetas (vegano, sin TACC) y platos del día se sincronizan en toda la web.",
-      "Reservas, horarios y ubicación son secciones principales, con instrucciones para los sistemas de reservas que se usan en Argentina y un botón de WhatsApp como alternativa.",
+      "Una web editorial y cinematográfica para restaurantes que venden una experiencia. La carta se recorre por categorías y dietas, sugiere maridajes y permite que tus clientes armen \"Tu selección\" de platos para sumarla a la reserva o compartirla.",
+      "El formulario de reservas solo ofrece los horarios en los que estás abierto y te manda la solicitud por WhatsApp, email o a una planilla: nunca confirma una reserva por su cuenta. Toda la web —marca, colores, fotos, carta, precios, horarios y textos en español e inglés— se cambia desde un solo archivo.",
     ],
-    industry: "Restaurantes, bares y cafés",
+    industry: "Restaurantes, bares y bistrós",
     categories: ["negocios"],
-    platform: "framer",
+    platform: "codigo",
     status: "available",
-    tags: ["featured"],
+    tags: ["new", "featured"],
     popularity: 91,
-    releasedAt: "2026-10-01",
-    updatedAt: "2026-11-05",
-    version: "1.1",
-    highlights: ["Carta con etiquetas", "Reservas online", "Horarios y mapa", "Eventos privados"],
-    pages: ["Inicio", "Carta", "Reservas", "Nuestra historia", "Eventos y privados", "Galería", "Cómo llegar", "Contacto", "404"],
+    releasedAt: "2026-11-27",
+    updatedAt: "2026-11-27",
+    version: "1.0",
+    highlights: ["Abierto ahora en vivo", "Reservas con horarios reales", "Tu selección de platos", "Carta QR imprimible"],
+    pages: ["Inicio (9 secciones)", "Carta digital para QR", "Tarjetas QR imprimibles", "Política de privacidad", "404", "Versión en inglés"],
     features: [
-      { title: "Carta en el CMS", text: "Categorías, precios, descripciones y etiquetas (vegano, vegetariano, sin TACC): un cambio y se actualiza en toda la web." },
-      { title: "Filtro por dieta", text: "Los clientes filtran la carta según lo que pueden comer, con un toque." },
-      { title: "Reservas", text: "Integración documentada con los sistemas de reservas más usados y opción por WhatsApp." },
-      { title: "Horarios claros", text: "Horarios semanales y cierres especiales en un solo lugar, con datos estructurados para Google." },
-      { title: "Eventos", text: "Degustaciones, música en vivo y eventos privados como entradas del CMS." },
-      { title: "Carta para imprimir", text: "Versión imprimible para la puerta o para el código QR de las mesas." },
+      { title: "Abierto ahora", text: "Muestra en vivo si estás abierto y a qué hora cerrás o abrís, con la zona horaria del local." },
+      { title: "Reservas con horarios reales", text: "Solo ofrece los turnos en los que estás abierto: respeta días cerrados, feriados, anticipación y último horario. Envía la solicitud por WhatsApp, email o webhook." },
+      { title: "Tu selección", text: "Tus clientes marcan platos, ven un total estimado y los comparten o los suman a la reserva." },
+      { title: "Carta que vende", text: "Categorías, filtro por dieta (vegetariano, sin TACC), platos de autor, maridajes enlazados y menú degustación." },
+      { title: "Carta QR + tarjetas", text: "La misma carta sirve para la web, el QR de las mesas y la versión impresa. Las tarjetas QR se generan solas." },
+      { title: "SEO para restaurantes", text: "Datos estructurados schema.org/Restaurant con horarios y carta, sitemap, hreflang e imagen para redes." },
     ],
-    integrations: ["WhatsApp", "TheFork", "Google Maps", "Rappi / PedidosYa (botones)"],
-    compatibility: framerCompatibility([{ label: "Colecciones del CMS", value: "Platos, Categorías de la carta, Eventos" }, { label: "Datos estructurados", value: "Restaurant / LocalBusiness" }]),
-    includes: framerIncludes,
-    faqs: [...framerFaqs, { q: "¿Con qué sistemas de reservas funciona?", a: "Con cualquiera que ofrezca un link o un código para insertar. Incluimos instrucciones para los más usados y una alternativa por WhatsApp." }],
-    changelog: [
-      { version: "1.1", date: "2026-11-05", notes: "Filtro por dieta y carta imprimible." },
-      { version: "1.0", date: "2026-10-01", notes: "Lanzamiento." },
+    integrations: ["WhatsApp", "Google Maps", "Formspree / Google Sheets / Make / Zapier (webhook)", "TheFork, OpenTable, Resy (botón)"],
+    compatibility: codeCompatibility([
+      { label: "Rendimiento", value: "Lighthouse 97 en computadora y 100 en accesibilidad (medición local de la demo)" },
+      { label: "Datos estructurados", value: "Restaurant, con horarios y carta" },
+    ]),
+    includes: codeIncludes,
+    faqs: [
+      ...codeFaqs,
+      { q: "¿Las reservas se confirman solas?", a: "No. El formulario envía una solicitud y el restaurante la confirma. Tu cliente ve \"Pendiente de confirmación\"." },
+      { q: "¿Funciona con TheFork u otro sistema de reservas?", a: "Sí: podés sumar el botón de tu sistema, o enviar las solicitudes a una planilla o a tu email." },
     ],
-    swatch: ["#efe3d0", "#5a2a1b"],
-    keywords: ["restaurante", "cafe", "café", "bar", "carta", "menu", "menú", "gastronomia", "gastronomía", "reservas"],
+    changelog: [{ version: "1.0", date: "2026-11-27", notes: "Lanzamiento." }],
+    swatch: ["#141414", "#b99a64"],
+    keywords: ["restaurante", "restaurant", "bistro", "bar", "carta", "menu", "menú", "gastronomia", "gastronomía", "reservas", "qr", "noir"],
+    demoUrl: "/demos/web-para-restaurantes/",
   },
   {
     slug: "web-para-inmobiliarias",

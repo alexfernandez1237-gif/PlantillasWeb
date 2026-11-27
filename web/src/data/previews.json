@@ -41,38 +41,38 @@
   },
   "web-para-restaurantes": {
     "desktop": {
-      "src": "/previews/web-para-restaurantes/desktop.webp",
+      "src": "/previews/web-para-restaurantes/desktop-1d68b01c.webp",
       "width": 2160,
       "height": 1350,
       "label": "Inicio — computadora"
     },
     "mobile": {
-      "src": "/previews/web-para-restaurantes/mobile.webp",
+      "src": "/previews/web-para-restaurantes/mobile-12b32ecf.webp",
       "width": 780,
       "height": 1688,
       "label": "Inicio — celular"
     },
     "gallery": [
       {
-        "src": "/previews/web-para-restaurantes/desktop.webp",
+        "src": "/previews/web-para-restaurantes/desktop-1d68b01c.webp",
         "width": 2160,
         "height": 1350,
         "label": "Inicio — computadora"
       },
       {
-        "src": "/previews/web-para-restaurantes/section-1.webp",
+        "src": "/previews/web-para-restaurantes/section-1-616624bc.webp",
         "width": 2160,
         "height": 1350,
         "label": "Secciones — computadora (1)"
       },
       {
-        "src": "/previews/web-para-restaurantes/section-2.webp",
+        "src": "/previews/web-para-restaurantes/section-2-0d586648.webp",
         "width": 2160,
         "height": 1350,
         "label": "Secciones — computadora (2)"
       },
       {
-        "src": "/previews/web-para-restaurantes/mobile.webp",
+        "src": "/previews/web-para-restaurantes/mobile-12b32ecf.webp",
         "width": 780,
         "height": 1688,
         "label": "Inicio — celular"

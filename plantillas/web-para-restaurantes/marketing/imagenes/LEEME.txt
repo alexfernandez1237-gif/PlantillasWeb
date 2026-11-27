@@ -1,0 +1,1 @@
+Imágenes de venta generadas con marketing/generar-imagenes.mjs a partir de la demo (NOIR Restaurant, ficticio).

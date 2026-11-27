@@ -1,0 +1,42 @@
+{
+  "name": "web-para-restaurantes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plantilla web premium para restaurantes (Next.js, exportación estática). Demo: NOIR Restaurant.",
+  "scripts": {
+    "predev": "node scripts/optimize-images.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/optimize-images.mjs",
+    "build": "next build",
+    "postbuild": "node scripts/postbuild.mjs",
+    "start": "node scripts/serve.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "typecheck": "node scripts/optimize-images.mjs && tsc --noEmit",
+    "test:e2e": "node scripts/e2e.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.0",
+    "@fontsource-variable/jost": "^5.3.0",
+    "next": "^16.4.6",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "devDependencies": {
+    "@fontsource/bodoni-moda": "^5.3.0",
+    "@fontsource/jost": "^5.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9"
+  }
+}

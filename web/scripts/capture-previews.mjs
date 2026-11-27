@@ -13,7 +13,8 @@
  * (installed with Next.js).
  */
 import { createRequire } from "node:module";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -42,29 +43,47 @@ const manifestPath = path.join(root, "src/data/previews.json");
 const registrySrc = await readFile(path.join(root, "src/components/demo/registry.ts"), "utf8");
 const block = registrySrc.slice(registrySrc.indexOf("export const demos"));
 const slugs = [...block.matchAll(/^\s+"?([a-z0-9-]+)"?\s*[:,]/gm)].map((m) => m[1]).filter((s) => s !== "Record");
+// Plantillas de código con demo propia (demoUrl en data/products.ts, compilada en public/demos/<slug>/).
+const productsSrc = await readFile(path.join(root, "src/data/products.ts"), "utf8");
+const externalDemos = Object.fromEntries(
+  [...productsSrc.matchAll(/slug: "([a-z0-9-]+)",[\s\S]*?(?=\n  \{\n    slug:|\n\];)/g)]
+    .map((m) => [m[1], m[0].match(/demoUrl: "([^"]+)"/)?.[1]])
+    .filter(([, url]) => url),
+);
+for (const s of Object.keys(externalDemos)) if (!slugs.includes(s)) slugs.push(s);
 const targets = onlySlugs.length ? slugs.filter((s) => onlySlugs.includes(s)) : slugs;
 
 const manifest = JSON.parse(await readFile(manifestPath, "utf8").catch(() => "{}"));
 const browser = await chromium.launch();
 
 async function prepare(page, url) {
+  // Demos de código: sin el aviso de compra, con las animaciones de entrada ya resueltas.
+  await page.addInitScript(() => {
+    try {
+      sessionStorage.setItem("store-badge", "off");
+    } catch {}
+  });
   await page.goto(url, { waitUntil: "networkidle" });
+  await page.evaluate(() => document.querySelectorAll("[data-reveal]").forEach((e) => e.classList.add("is-in")));
+  if (await page.locator("#inicio").count()) await page.waitForTimeout(2600);
   await page.addStyleTag({ content: "*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important}" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 }
 
+/** Guarda la captura con un hash en el nombre (evita que el optimizador de imágenes sirva una versión vieja). */
 async function save(buffer, slug, name, width) {
   const dir = path.join(root, "public/previews", slug);
   await mkdir(dir, { recursive: true });
-  const file = path.join(dir, `${name}.webp`);
-  const img = sharp(buffer).resize({ width, withoutEnlargement: true }).webp({ quality: 80, effort: 5 });
-  const info = await img.toFile(file);
-  return { src: `/previews/${slug}/${name}.webp`, width: info.width, height: info.height };
+  const { data, info } = await sharp(buffer).resize({ width, withoutEnlargement: true }).webp({ quality: 80, effort: 5 }).toBuffer({ resolveWithObject: true });
+  const hash = createHash("sha1").update(data).digest("hex").slice(0, 8);
+  for (const old of await readdir(dir)) if (old === `${name}.webp` || old.startsWith(`${name}-`)) await rm(path.join(dir, old));
+  await writeFile(path.join(dir, `${name}-${hash}.webp`), data);
+  return { src: `/previews/${slug}/${name}-${hash}.webp`, width: info.width, height: info.height };
 }
 
 for (const slug of targets) {
-  const url = `${BASE}/demo/${slug}?capture=1`;
+  const url = externalDemos[slug] ? `${BASE}${externalDemos[slug]}` : `${BASE}/demo/${slug}?capture=1`;
   process.stdout.write(`• ${slug} … `);
   try {
     // Desktop

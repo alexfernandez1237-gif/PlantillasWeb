@@ -28,6 +28,12 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+/**
+ * Demos de plantillas de código (public/demos/<slug>/): son sitios estáticos completos.
+ * Pueden cargar el mapa de Google Maps cuando la persona lo pide.
+ */
+const demoCsp = csp.replace("object-src 'none'", "object-src 'none'; frame-src https://www.google.com https://maps.google.com");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
@@ -35,7 +41,24 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/demos/:path*", headers: [{ key: "Content-Security-Policy", value: demoCsp }] },
+    ];
+  },
+  async redirects() {
+    return [{ source: "/demo/web-para-restaurantes", destination: "/demos/web-para-restaurantes/", permanent: false }];
+  },
+  async rewrites() {
+    // Las demos estáticas usan carpetas con index.html (/demos/<slug>/en/ → /demos/<slug>/en/index.html).
+    return {
+      beforeFiles: [
+        { source: "/demos/:demo", destination: "/demos/:demo/index.html" },
+        { source: "/demos/:demo/:path([^.]+)", destination: "/demos/:demo/:path/index.html" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
 };
 

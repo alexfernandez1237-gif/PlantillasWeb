@@ -14,8 +14,13 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
 ## Cuando se pida desarrollar una plantilla
 
 1. Leé su ficha en el §6.2 del plan y el checklist "lista para vender" del §6.3. El checklist es obligatorio.
-2. Las plantillas de Framer se construyen con el **MCP oficial de Framer**, siempre en una rama o en un proyecto de revisión. La localización se hace con la CLI `@framer/agent`, porque el MCP no la soporta. Las plantillas de Shopify son temas Online Store 2.0 con una base de código propia.
-3. Mantené separados el proyecto **demo**, que lleva analítica, píxel y banner de compra, y el proyecto **master**, que es el que se remixa y se entrega al comprador.
+2. Plataforma de cada plantilla:
+   - **Plantillas de código** (Next.js, exportación estática): van en `plantillas/<slug>/`, con un único archivo de configuración. La primera es `plantillas/web-para-restaurantes/`: usala como referencia de estructura, documentación y pruebas.
+   - **Plantillas de Framer:** se construyen con el **MCP oficial de Framer**, siempre en una rama o en un proyecto de revisión. La localización se hace con la CLI `@framer/agent`, porque el MCP no la soporta.
+   - **Plantillas de Shopify:** son temas Online Store 2.0 con una base de código propia.
+3. Mantené separados el proyecto **demo**, que lleva analítica, píxel y banner de compra, y el proyecto **master**, que se entrega al comprador.
+   - En las plantillas de código, la demo se compila con `node scripts/build-demo.mjs`: le agrega el aviso de compra y la copia a `web/public/demos/<slug>/`.
+   - El master se empaqueta con `npm run package`.
 4. Usá solo recursos con licencia que permita redistribuirlos (§13.3 del plan):
    - Nada de Unsplash+.
    - Nada de componentes de terceros pagos.
@@ -35,9 +40,13 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
 - **Antes de usar APIs de Next, leé `web/AGENTS.md`**, que apunta a la documentación de la versión instalada. Next 16 tiene cambios incompatibles con versiones anteriores.
 - Los precios se editan solo en `web/src/data/prices.ts`. El catálogo está en `web/src/data/products.ts`.
 - Para agregar una demo:
-  1. Creá `web/src/components/demo/templates/<slug>.tsx`.
-  2. Registrala en `registry.ts`.
-  3. Corré `npm run previews -- <slug>` para generar las capturas.
+  - **Demo maqueta:**
+    1. Creá `web/src/components/demo/templates/<slug>.tsx`.
+    2. Registrala en `registry.ts`.
+  - **Demo de una plantilla de código:**
+    1. Compilala en `web/public/demos/<slug>/`.
+    2. Poné `demoUrl` en `products.ts`.
+  - En los dos casos, después corré `npm run previews -- <slug>` para generar las capturas.
 - No simules pagos ni confirmaciones de compra. El checkout usa Mercado Pago mediante `web/src/lib/payments/`.
 - Las rutas están en español: `/plantillas`, `/categorias`, `/carrito`, `/arrepentimiento`, etc.
 - Antes de commitear, corré `npm run build` y `npm run test:e2e` (con el servidor levantado).
@@ -50,5 +59,8 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
   - botón de arrepentimiento (Res. SCI 424/2020);
   - enlace a Defensa del Consumidor (Res. SCI 274/2021);
   - privacidad según la Ley 25.326.
-- La tienda propia es un desarrollo propio en `web/` (Next.js). Las plantillas que se venden se construyen en Framer.
+- La tienda propia es un desarrollo propio en `web/` (Next.js).
+- Plataforma de las plantillas que se venden:
+  - **Web para Restaurantes:** plantilla de código (Next.js), a pedido del usuario el 27/11/2026. Se entrega como un .zip.
+  - **Las demás:** siguen planificadas en Framer hasta que se decida otra cosa.
 - Las tiendas de ecommerce (ropa y cosmética) están en "Próximamente". Antes de construirlas hay que decidir entre Shopify y Tiendanube.

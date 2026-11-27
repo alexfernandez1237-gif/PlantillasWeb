@@ -58,7 +58,7 @@ export async function deliverOrder(order: { id: string; email: string; items: { 
     const access = asset.remixUrl ?? asset.downloadUrl;
     if (!access) throw new FulfillmentError(`La entrega de "${slug}" no tiene remixUrl ni downloadUrl`);
     const lic = licenses[license as LicenseId]?.name ?? license;
-    return { name: product.name, license: lic, access, guide: asset.guideUrl, kind: asset.remixUrl ? "Duplicar en Framer" : "Descargar el tema" };
+    return { name: product.name, license: lic, access, guide: asset.guideUrl, kind: asset.remixUrl ? "Duplicar en Framer" : "Descargar los archivos" };
   });
 
   const text = [

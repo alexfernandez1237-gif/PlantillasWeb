@@ -21,7 +21,7 @@ function StageLabel({ product, className }: { product: Product; className?: stri
 
 export function Hero() {
   const norte = getProduct("web-para-agencias")!;
-  const sobremesa = getProduct("web-para-restaurantes")!;
+  const restaurantes = getProduct("web-para-restaurantes")!;
   const fade = getProduct("web-para-barberias")!;
   const aperture = getProduct("web-para-fotografos")!;
   return (
@@ -53,10 +53,10 @@ export function Hero() {
           <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_110%,#d9d3c7_0%,transparent_70%)]" aria-hidden />
           <div className="absolute inset-x-[10%] bottom-[4%] h-[8%] rounded-[50%] bg-ink/15 blur-3xl" aria-hidden />
 
-          {/* back-left: Sobremesa */}
+          {/* back-left: Web para Restaurantes (NOIR) */}
           <div className="absolute left-[4%] top-[30%] hidden w-[34%] animate-float-delayed sm:block">
-            <BrowserFrame image={getPreviews(sobremesa.slug).desktop} alt="Vista previa de la Web para Restaurantes" sizes="(min-width: 1024px) 32vw, 40vw" url="sobremesa.com.ar">
-              <PosterFallback product={sobremesa} />
+            <BrowserFrame image={getPreviews(restaurantes.slug).desktop} alt="Vista previa de la Web para Restaurantes" sizes="(min-width: 1024px) 32vw, 40vw" url="noir-restaurante.com.ar">
+              <PosterFallback product={restaurantes} />
             </BrowserFrame>
           </div>
           {/* back-right: Aperture */}
@@ -79,7 +79,7 @@ export function Hero() {
           </div>
 
           <StageLabel product={norte} className="left-[24%] top-[7%]" />
-          <StageLabel product={sobremesa} className="bottom-[12%] left-[5%]" />
+          <StageLabel product={restaurantes} className="bottom-[12%] left-[5%]" />
           <StageLabel product={aperture} className="right-[5%] top-[5%]" />
           <StageLabel product={fade} className="bottom-[5%] right-[36%]" />
         </div>

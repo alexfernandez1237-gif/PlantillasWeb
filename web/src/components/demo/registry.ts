@@ -1,6 +1,8 @@
 /**
  * Registro de demos: relaciona el slug de cada producto con su demo y su tema visual.
  * Para sumar una demo: creá templates/<slug>.tsx exportando `theme` y `Page`, y registrala acá.
+ * Las plantillas de código (ej. Web para Restaurantes) tienen su demo real compilada en
+ * public/demos/<slug>/ y se enlazan con `demoUrl` en data/products.ts.
  */
 import type { ComponentType } from "react";
 import type { DemoTheme } from "./kit";
@@ -16,7 +18,6 @@ import * as estudiosJuridicos from "./templates/web-para-estudios-juridicos";
 import * as fotografos from "./templates/web-para-fotografos";
 import * as gimnasios from "./templates/web-para-gimnasios";
 import * as inmobiliarias from "./templates/web-para-inmobiliarias";
-import * as restaurantes from "./templates/web-para-restaurantes";
 
 export interface DemoEntry {
   theme: DemoTheme;
@@ -25,7 +26,6 @@ export interface DemoEntry {
 
 export const demos: Record<string, DemoEntry> = {
   "web-para-agencias": agencias,
-  "web-para-restaurantes": restaurantes,
   "web-para-inmobiliarias": inmobiliarias,
   "portfolio-profesional": portfolioProfesional,
   "portfolio-gratis": portfolioGratis,

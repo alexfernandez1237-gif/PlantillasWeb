@@ -1,0 +1,8 @@
+:HL["/demos/web-para-restaurantes/_next/static/chunks/3_0ckk-mxxwy7.css","style"]
+:HL["/demos/web-para-restaurantes/_next/static/media/bodoni_moda_latin_opsz_italic-s.p.2knu9oo8uyx5c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/web-para-restaurantes/_next/static/media/bodoni_moda_latin_opsz_normal-s.p.0upi7cxdvpner.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/web-para-restaurantes/_next/static/media/jost_latin_wght_normal-s.p.2_4ymh7gr-8lu.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"qr","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(main)","h":112,"c":"$Q2"}]]
+0:{"b":"i-V8UUDUjFAYTrptaSzny","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
