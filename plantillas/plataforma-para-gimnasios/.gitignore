@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.data/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
+.DS_Store
+marketing/.capturas/
+.lab

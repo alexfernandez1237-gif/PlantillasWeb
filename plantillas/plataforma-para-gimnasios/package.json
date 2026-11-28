@@ -1,0 +1,58 @@
+{
+  "name": "plataforma-para-gimnasios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma para gimnasios: sitio comercial, membresías, app del socio y panel administrativo (Next.js + Postgres). Demo: APEX FITNESS.",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1179.0",
+    "@electric-sql/pglite": "^0.6.1",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "drizzle-orm": "^0.45.4",
+    "geist": "^1.9.2",
+    "lucide-react": "^1.82.0",
+    "mercadopago": "^3.6.2",
+    "next": "^16.4.6",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.5",
+    "web-push": "^3.6.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
+    "drizzle-kit": "^0.31.11",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "setup": "tsx scripts/db.ts setup",
+    "db:migrate": "tsx scripts/db.ts migrate",
+    "db:seed": "tsx scripts/db.ts seed",
+    "db:reset": "tsx scripts/db.ts reset",
+    "db:generate": "drizzle-kit generate",
+    "tenant:create": "tsx scripts/create-tenant.ts",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node scripts/e2e.mjs",
+    "package": "node scripts/package.mjs",
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "test": "npm run test:unit && npm run test:e2e"
+  }
+}

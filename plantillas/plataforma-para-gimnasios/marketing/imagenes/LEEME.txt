@@ -1,0 +1,2 @@
+Imágenes de venta generadas con marketing/generar-imagenes.mjs a partir de la demo (datos ficticios).
+Las fotos de fondo de la demo son de Unsplash: ver LICENCIAS-DE-TERCEROS.md.

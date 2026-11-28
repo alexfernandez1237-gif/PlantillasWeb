@@ -18,5 +18,25 @@
         "bytes": 233045
       }
     ]
+  },
+  "plataforma-para-gimnasios": {
+    "version": "1.0.0",
+    "updatedAt": "2026-11-28",
+    "files": [
+      {
+        "id": "plantilla",
+        "label": "Descargar la plataforma (.zip)",
+        "file": "plataforma-para-gimnasios/plataforma-para-gimnasios-v1.0.0.zip",
+        "contentType": "application/zip",
+        "bytes": 3157995
+      },
+      {
+        "id": "guia",
+        "label": "Guía de personalización (PDF)",
+        "file": "plataforma-para-gimnasios/Guia-de-personalizacion.pdf",
+        "contentType": "application/pdf",
+        "bytes": 138517
+      }
+    ]
   }
 }

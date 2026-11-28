@@ -16,6 +16,7 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
 1. Leé su ficha en el §6.2 del plan y el checklist "lista para vender" del §6.3. El checklist es obligatorio.
 2. Plataforma de cada plantilla:
    - **Plantillas de código** (Next.js, exportación estática): van en `plantillas/<slug>/`, con un único archivo de configuración. La primera es `plantillas/web-para-restaurantes/`: usala como referencia de estructura, documentación y pruebas.
+   - **Plataformas con servidor** (Next.js + PostgreSQL): `plantillas/plataforma-para-gimnasios/` es la referencia (multi-gimnasio, roles, Server Actions, PGlite en local). Su demo no se exporta a la tienda: se publica aparte (Vercel + Neon) y su URL va en `NEXT_PUBLIC_DEMO_GIMNASIOS_URL` de `web`. Las capturas se generan con `PREVIEW_URL_<SLUG>=<url> npm run previews -- <slug>` y las imágenes de referencia salen de `marketing/imagenes/referencias.json`.
    - **Plantillas de Framer:** se construyen con el **MCP oficial de Framer**, siempre en una rama o en un proyecto de revisión. La localización se hace con la CLI `@framer/agent`, porque el MCP no la soporta.
    - **Plantillas de Shopify:** son temas Online Store 2.0 con una base de código propia.
 3. Mantené separados el proyecto **demo**, que lleva analítica, píxel y banner de compra, y el proyecto **master**, que se entrega al comprador.
@@ -26,7 +27,7 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
    - Después de un pago aprobado, la tienda entrega links firmados (`/api/descargas`) en pantalla y por email.
    - Cada vez que cambie la plantilla:
      1. Subí la versión en su `package.json` y en el `CHANGELOG`.
-     2. En la plantilla, corré `npm run package` y `node scripts/build-demo.mjs`.
+     2. En la plantilla, corré `npm run package` y `node scripts/build-demo.mjs` (las plataformas con servidor no tienen build-demo: redesplegá su demo).
      3. En `web`, corré `npm run previews -- <slug>`.
 4. Usá solo recursos con licencia que permita redistribuirlos (§13.3 del plan):
    - Nada de Unsplash+.
@@ -69,5 +70,6 @@ Este proyecto es un ecommerce internacional de plantillas web premium. La marca 
 - La tienda propia es un desarrollo propio en `web/` (Next.js).
 - Plataforma de las plantillas que se venden:
   - **Web para Restaurantes:** plantilla de código (Next.js), a pedido del usuario el 27/11/2026. Se entrega como un .zip.
+  - **Plataforma para Gimnasios:** plataforma de código (Next.js + PostgreSQL), a pedido del usuario el 28/11/2026. Reemplaza a la maqueta "Web para Gimnasios" de Framer. Se entrega como un .zip. Precio provisorio [E]: $ 249.000 Estándar / $ 590.000 Estudio.
   - **Las demás:** siguen planificadas en Framer hasta que se decida otra cosa.
 - Las tiendas de ecommerce (ropa y cosmética) están en "Próximamente". Antes de construirlas hay que decidir entre Shopify y Tiendanube.

@@ -323,46 +323,6 @@
       }
     ]
   },
-  "web-para-gimnasios": {
-    "desktop": {
-      "src": "/previews/web-para-gimnasios/desktop.webp",
-      "width": 2160,
-      "height": 1350,
-      "label": "Inicio — computadora"
-    },
-    "mobile": {
-      "src": "/previews/web-para-gimnasios/mobile.webp",
-      "width": 780,
-      "height": 1688,
-      "label": "Inicio — celular"
-    },
-    "gallery": [
-      {
-        "src": "/previews/web-para-gimnasios/desktop.webp",
-        "width": 2160,
-        "height": 1350,
-        "label": "Inicio — computadora"
-      },
-      {
-        "src": "/previews/web-para-gimnasios/section-1.webp",
-        "width": 2160,
-        "height": 1350,
-        "label": "Secciones — computadora (1)"
-      },
-      {
-        "src": "/previews/web-para-gimnasios/section-2.webp",
-        "width": 2160,
-        "height": 1350,
-        "label": "Secciones — computadora (2)"
-      },
-      {
-        "src": "/previews/web-para-gimnasios/mobile.webp",
-        "width": 780,
-        "height": 1688,
-        "label": "Inicio — celular"
-      }
-    ]
-  },
   "landing-para-cursos": {
     "desktop": {
       "src": "/previews/landing-para-cursos/desktop.webp",
@@ -560,6 +520,90 @@
         "width": 780,
         "height": 1688,
         "label": "Inicio — celular"
+      }
+    ]
+  },
+  "plataforma-para-gimnasios": {
+    "desktop": {
+      "src": "/previews/plataforma-para-gimnasios/desktop-978f3fb2.webp",
+      "width": 2160,
+      "height": 1350,
+      "label": "Inicio — computadora"
+    },
+    "mobile": {
+      "src": "/previews/plataforma-para-gimnasios/mobile-b5e2f6fe.webp",
+      "width": 780,
+      "height": 1688,
+      "label": "Inicio — celular",
+      "kind": "mobile"
+    },
+    "gallery": [
+      {
+        "src": "/previews/plataforma-para-gimnasios/desktop-978f3fb2.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Inicio — computadora"
+      },
+      {
+        "src": "/previews/plataforma-para-gimnasios/section-1-88df0786.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Secciones — computadora (1)"
+      },
+      {
+        "src": "/previews/plataforma-para-gimnasios/section-2-a13499db.webp",
+        "width": 2160,
+        "height": 1350,
+        "label": "Secciones — computadora (2)"
+      },
+      {
+        "src": "/previews/plataforma-para-gimnasios/mobile-b5e2f6fe.webp",
+        "width": 780,
+        "height": 1688,
+        "label": "Inicio — celular",
+        "kind": "mobile"
+      },
+      {
+        "src": "/previews/plataforma-para-gimnasios/ref-03-bdc33281.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "App del socio en el celular",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/plataforma-para-gimnasios/ref-05-8059ed12.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Mapa muscular y animación de cada ejercicio",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/plataforma-para-gimnasios/ref-09-3c672fbf.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Modo entrenamiento con temporizador",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/plataforma-para-gimnasios/ref-10-e88d82bc.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Progreso, récords y constancia",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/plataforma-para-gimnasios/ref-04-cc50d8b2.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Panel de gestión con métricas",
+        "kind": "showcase"
+      },
+      {
+        "src": "/previews/plataforma-para-gimnasios/ref-11-d1255f16.webp",
+        "width": 1600,
+        "height": 1200,
+        "label": "Qué incluye",
+        "kind": "showcase"
       }
     ]
   }

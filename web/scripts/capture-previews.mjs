@@ -50,6 +50,11 @@ const externalDemos = Object.fromEntries(
     .map((m) => [m[1], m[0].match(/demoUrl: "([^"]+)"/)?.[1]])
     .filter(([, url]) => url),
 );
+// Demos publicadas aparte (apps con servidor): PREVIEW_URL_<SLUG>=https://… (ej. PREVIEW_URL_PLATAFORMA_PARA_GIMNASIOS).
+for (const [k, v] of Object.entries(process.env)) {
+  if (!k.startsWith("PREVIEW_URL_") || !v) continue;
+  externalDemos[k.slice(12).toLowerCase().replace(/_/g, "-")] = v;
+}
 for (const s of Object.keys(externalDemos)) if (!slugs.includes(s)) slugs.push(s);
 const targets = onlySlugs.length ? slugs.filter((s) => onlySlugs.includes(s)) : slugs;
 
@@ -83,7 +88,8 @@ async function save(buffer, slug, name, width) {
 }
 
 for (const slug of targets) {
-  const url = externalDemos[slug] ? `${BASE}${externalDemos[slug]}` : `${BASE}/demo/${slug}?capture=1`;
+  const ext = externalDemos[slug];
+  const url = ext ? (/^https?:\/\//.test(ext) ? ext : `${BASE}${ext}`) : `${BASE}/demo/${slug}?capture=1`;
   process.stdout.write(`• ${slug} … `);
   try {
     // Desktop
@@ -110,7 +116,9 @@ for (const slug of targets) {
 
     // Imágenes de referencia de la plantilla (plantillas/<slug>/marketing/imagenes), si existen.
     const refDir = path.resolve(root, "..", "plantillas", slug, "marketing", "imagenes");
-    const refs = [
+    // Cada plantilla puede definir sus imágenes de referencia en marketing/imagenes/referencias.json.
+    const custom = JSON.parse(await readFile(path.join(refDir, "referencias.json"), "utf8").catch(() => "null"));
+    const refs = custom ?? [
       ["09-detalle-carta.jpg", "Carta interactiva"],
       ["10-detalle-reservas.jpg", "Reservas con horarios reales"],
       ["04-carta-digital-qr.jpg", "Carta digital para QR"],

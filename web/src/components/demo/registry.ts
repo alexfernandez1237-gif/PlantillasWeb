@@ -16,7 +16,6 @@ import * as agencias from "./templates/web-para-agencias";
 import * as barberias from "./templates/web-para-barberias";
 import * as estudiosJuridicos from "./templates/web-para-estudios-juridicos";
 import * as fotografos from "./templates/web-para-fotografos";
-import * as gimnasios from "./templates/web-para-gimnasios";
 import * as inmobiliarias from "./templates/web-para-inmobiliarias";
 
 export interface DemoEntry {
@@ -31,7 +30,6 @@ export const demos: Record<string, DemoEntry> = {
   "portfolio-gratis": portfolioGratis,
   "web-para-fotografos": fotografos,
   "web-para-barberias": barberias,
-  "web-para-gimnasios": gimnasios,
   "landing-para-cursos": cursos,
   "landing-para-lanzamientos": lanzamientos,
   "web-para-estudios-juridicos": estudiosJuridicos,

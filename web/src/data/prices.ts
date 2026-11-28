@@ -20,7 +20,7 @@ export const prices = {
   "portfolio-gratis": { standard: 0 },
   "web-para-fotografos": { standard: 89000, studio: 199000 },
   "web-para-barberias": { standard: 89000, studio: 199000 },
-  "web-para-gimnasios": { standard: 89000, studio: 199000 },
+  "plataforma-para-gimnasios": { standard: 249000, studio: 590000 },
   "landing-para-cursos": { standard: 89000, studio: 199000 },
   "landing-para-lanzamientos": { standard: 69000, studio: 159000 },
   "web-para-estudios-juridicos": { standard: 109000, studio: 249000 },
